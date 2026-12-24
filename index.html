@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadHunter VN Cloud — Quét Khách Hàng Tiềm Năng & AI Chào Hàng</title>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #273449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --yellow: #eab308;
+      --yellow-bg: rgba(234, 179, 8, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+    }
+    .brand h1 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+    .brand p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .badge-free {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { color: var(--text); border-color: var(--primary); }
+
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text);
+      text-transform: none;
+      letter-spacing: 0;
+      cursor: pointer;
+      margin: 0;
+    }
+    .checkbox-label input { width: auto; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--surface-2); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 26px; font-weight: 700; margin-top: 4px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .filter-group input { width: 220px; padding: 7px 10px; font-size: 13px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    tr:hover td { background: rgba(30, 41, 59, 0.45); }
+
+    .score-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .score-hot { background: var(--green-bg); color: var(--green); }
+    .score-warm { background: var(--yellow-bg); color: var(--yellow); }
+    .score-cold { background: rgba(148, 163, 184, 0.16); color: var(--muted); }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: #cbd5e1;
+      margin: 2px 3px 2px 0;
+    }
+    .tag-alert { background: var(--red-bg); color: #fca5a5; }
+    .tag-ok { background: var(--green-bg); color: #86efac; }
+
+    a.ext-link {
+      color: #60a5fa;
+      text-decoration: none;
+      display: inline-block;
+      margin-right: 8px;
+      font-size: 12px;
+    }
+    a.ext-link:hover { text-decoration: underline; }
+
+    .status-bar {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      display: none;
+    }
+    .status-info { background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); color: #bfdbfe; }
+    .status-error { background: var(--red-bg); border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca; }
+
+    .empty-state { text-align: center; padding: 48px 20px; color: var(--muted); }
+
+    dialog {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      width: min(640px, 94vw);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    dialog::backdrop { background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(2px); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h3 { margin: 0; font-size: 17px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    details.settings-box { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    details.settings-box summary { cursor: pointer; font-size: 13px; color: var(--muted); user-select: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">LH</div>
+        <div>
+          <h1>LeadHunter VN Cloud</h1>
+          <p>Quét khách hàng tiềm năng • Chấm điểm cơ hội • Soạn tin chào hàng &amp; Xuất Excel</p>
+        </div>
+      </div>
+      <span class="badge-free">☁️ Chạy trực tiếp trên Cloud • 0đ</span>
+    </header>
+
+    <section class="card">
+      <form id="searchForm">
+        <div class="form-grid">
+          <div>
+            <label for="keyword">Ngành nghề / Từ khóa</label>
+            <input id="keyword" type="text" value="Spa & Thẩm mỹ viện" placeholder="VD: spa, nha khoa, cafe, gym..." required />
+          </div>
+          <div>
+            <label for="location">Khu vực / Thành phố</label>
+            <input id="location" type="text" value="Quận 1, TP.HCM" placeholder="VD: Cầu Giấy, Hà Nội hoặc Đà Nẵng" required />
+          </div>
+          <div>
+            <label for="goal">Mục tiêu bán hàng</label>
+            <select id="goal">
+              <option value="web_design">Bán Website / Landing Page (Ưu tiên shop chưa có Web)</option>
+              <option value="marketing">Bán dịch vụ Marketing / SEO / Chạy Ads</option>
+              <option value="b2b_sales">Bán Data / Hợp tác B2B (Ưu tiên có SĐT + Email)</option>
+              <option value="all">Tổng hợp chung</option>
+            </select>
+          </div>
+          <div>
+            <label for="limit">Số lượng tối đa</label>
+            <select id="limit">
+              <option value="30">30 doanh nghiệp (Nhanh)</option>
+              <option value="60" selected>60 doanh nghiệp (Chuẩn)</option>
+              <option value="120">120 doanh nghiệp (Sâu)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="quick-chips" id="categoryChips"></div>
+
+        <details class="settings-box">
+          <summary>⚙️ Cài đặt dịch vụ chào bán &amp; Gemini AI (tùy chọn)</summary>
+          <div class="form-grid" style="margin-top: 12px;">
+            <div>
+              <label for="senderName">Tên của bạn</label>
+              <input id="senderName" type="text" value="Huy" placeholder="Tên xưng hô khi nhắn khách" />
+            </div>
+            <div>
+              <label for="serviceOffer">Dịch vụ bạn đang bán</label>
+              <input id="serviceOffer" type="text" value="thiết kế website & đặt lịch tự động" />
+            </div>
+            <div>
+              <label for="geminiKey">Gemini API Key (không bắt buộc)</label>
+              <input id="geminiKey" type="password" placeholder="Để trống sẽ dùng mẫu thông minh miễn phí" />
+            </div>
+          </div>
+        </details>
+
+        <div class="row-between">
+          <span style="font-size:12px;color:var(--muted);">Dữ liệu mở OpenStreetMap/Overpass — không cần đăng nhập, chạy trực tiếp trên trình duyệt.</span>
+          <button id="searchBtn" type="submit" class="btn btn-primary">🔍 Bắt đầu quét Lead</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="statusBar" class="status-bar"></div>
+
+    <section id="resultsSection" style="display: none;">
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-label">Tổng doanh nghiệp</div><div class="stat-val" id="statTotal">0</div></div>
+        <div class="stat-box"><div class="stat-label">Lead nóng (Điểm ≥ 70)</div><div class="stat-val" style="color: var(--green);" id="statHot">0</div></div>
+        <div class="stat-box"><div class="stat-label">Có Số điện thoại</div><div class="stat-val" style="color: #60a5fa;" id="statPhone">0</div></div>
+        <div class="stat-box"><div class="stat-label">Chưa có Website</div><div class="stat-val" style="color: var(--yellow);" id="statNoWeb">0</div></div>
+        <div class="stat-box"><div class="stat-label">Có Email công khai</div><div class="stat-val" id="statEmail">0</div></div>
+      </div>
+
+      <div class="card" style="padding: 16px;">
+        <div class="toolbar">
+          <div class="filter-group">
+            <input id="filterText" type="text" placeholder="Lọc theo tên, địa chỉ, SĐT..." />
+            <label class="checkbox-label"><input id="onlyPhone" type="checkbox" /> Chỉ có SĐT</label>
+            <label class="checkbox-label"><input id="onlyNoWeb" type="checkbox" /> Chưa có Web</label>
+          </div>
+          <div class="filter-group">
+            <button id="exportXlsxBtn" type="button" class="btn btn-success btn-sm">📊 Xuất Excel (.xlsx)</button>
+            <button id="exportCsvBtn" type="button" class="btn btn-outline btn-sm">📄 Xuất CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Điểm</th>
+                <th>Doanh nghiệp &amp; Địa chỉ</th>
+                <th>Liên hệ (SĐT / Email)</th>
+                <th>Kênh Online</th>
+                <th>Cơ hội bán hàng</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="leadsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="emptyHint" class="empty-state">
+      Chọn 1 ngành nghề (vd: <strong>Spa</strong>, <strong>Nha khoa</strong>, <strong>Quán Cafe</strong>) và khu vực rồi bấm <strong>Bắt đầu quét Lead</strong>.
+    </div>
+  </div>
+
+  <dialog id="outreachModal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Soạn tin chào hàng</h3>
+      <button type="button" class="btn btn-outline btn-sm" id="closeModalBtn">Đóng</button>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-channel="zalo">💬 Tin nhắn Zalo</button>
+      <button type="button" class="tab-btn" data-channel="email">✉️ Email</button>
+      <button type="button" class="tab-btn" data-channel="call">📞 Kịch bản Gọi điện</button>
+    </div>
+    <div id="subjectWrap" style="display: none; margin-bottom: 10px;">
+      <label for="outreachSubject">Tiêu đề Email</label>
+      <input id="outreachSubject" type="text" />
+    </div>
+    <label for="outreachText">Nội dung gợi ý <span id="outreachSource" style="color: var(--green);"></span></label>
+    <textarea id="outreachText" rows="9"></textarea>
+    <div class="row-between">
+      <a id="modalZaloLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="display: none;">Mở Zalo khách</a>
+      <div style="display: flex; gap: 8px; margin-left: auto;">
+        <button type="button" class="btn btn-outline btn-sm" id="regenBtn">✨ Tạo lại</button>
+        <button type="button" class="btn btn-primary btn-sm" id="copyBtn">📋 Copy nội dung</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const OVERPASS_MIRRORS = [
+      "https://overpass-api.de/api/interpreter",
+      "https://lz4.overpass-api.de/api/interpreter",
+      "https://overpass.kumi.systems/api/interpreter",
+    ];
+
+    const FALLBACK_LOCATIONS = {
+      "hcm": ["TP. Hồ Chí Minh (Trung tâm)", [10.72, 106.62, 10.84, 106.76]],
+      "ho chi minh": ["TP. Hồ Chí Minh (Trung tâm)", [10.72, 106.62, 10.84, 106.76]],
+      "tp.hcm": ["TP. Hồ Chí Minh (Trung tâm)", [10.72, 106.62, 10.84, 106.76]],
+      "tphcm": ["TP. Hồ Chí Minh (Trung tâm)", [10.72, 106.62, 10.84, 106.76]],
+      "sai gon": ["TP. Hồ Chí Minh (Trung tâm)", [10.72, 106.62, 10.84, 106.76]],
+      "ha noi": ["Hà Nội (Nội thành)", [20.97, 105.77, 21.08, 105.89]],
+      "hanoi": ["Hà Nội (Nội thành)", [20.97, 105.77, 21.08, 105.89]],
+      "da nang": ["Đà Nẵng", [15.99, 108.14, 16.12, 108.27]],
+      "hai phong": ["Hải Phòng", [20.80, 106.63, 20.89, 106.74]],
+      "can tho": ["Cần Thơ", [9.99, 105.73, 10.08, 105.82]],
+      "nha trang": ["Nha Trang", [12.19, 109.15, 12.29, 109.23]],
+      "binh duong": ["Thủ Dầu Một, Bình Dương", [10.94, 106.62, 11.03, 106.72]],
+      "bien hoa": ["Biên Hòa, Đồng Nai", [10.91, 106.78, 10.99, 106.89]],
+    };
+
+    const CATEGORY_PRESETS = [
+      { id: "spa", label: "Spa & Thẩm mỹ viện", aliases: ["spa", "thẩm mỹ", "tham my", "massage", "nail", "làm đẹp", "beauty"], osm: ['["shop"="beauty"]', '["shop"="massage"]', '["amenity"="spa"]', '["leisure"="spa"]', '["name"~"spa|thẩm mỹ|massage|nail|skincare|beauty",i]'] },
+      { id: "dental", label: "Nha khoa", aliases: ["nha khoa", "răng", "dentist", "dental"], osm: ['["amenity"="dentist"]', '["healthcare"="dentist"]', '["name"~"nha khoa|dental|dentist|răng hàm mặt",i]'] },
+      { id: "cafe", label: "Quán Cafe & Trà sữa", aliases: ["cafe", "cà phê", "ca phe", "coffee", "trà sữa"], osm: ['["amenity"="cafe"]', '["shop"="coffee"]', '["shop"="tea"]'] },
+      { id: "restaurant", label: "Nhà hàng & Quán ăn", aliases: ["nhà hàng", "quán ăn", "restaurant", "ẩm thực", "food"], osm: ['["amenity"="restaurant"]', '["amenity"="fast_food"]'] },
+      { id: "hotel", label: "Khách sạn & Homestay", aliases: ["khách sạn", "hotel", "homestay", "resort", "nhà nghỉ"], osm: ['["tourism"="hotel"]', '["tourism"="guest_house"]', '["tourism"="hostel"]'] },
+      { id: "salon", label: "Salon Tóc & Barber", aliases: ["tóc", "salon", "barber", "cắt tóc", "hair"], osm: ['["shop"="hairdresser"]', '["name"~"salon|barber|tóc|hair",i]'] },
+      { id: "gym", label: "Phòng Gym & Yoga", aliases: ["gym", "fitness", "yoga", "pilates"], osm: ['["leisure"="fitness_centre"]', '["sport"="fitness"]', '["sport"="yoga"]', '["name"~"gym|fitness|yoga|pilates",i]'] },
+      { id: "clinic", label: "Phòng khám & Nhà thuốc", aliases: ["phòng khám", "clinic", "nhà thuốc", "pharmacy"], osm: ['["amenity"="clinic"]', '["amenity"="doctors"]', '["amenity"="pharmacy"]', '["healthcare"="clinic"]'] },
+      { id: "fashion", label: "Shop Thời trang & Giày dép", aliases: ["thời trang", "quần áo", "giày", "fashion", "clothes"], osm: ['["shop"="clothes"]', '["shop"="shoes"]', '["shop"="fashion"]', '["shop"="boutique"]'] },
+      { id: "realestate", label: "Bất động sản", aliases: ["bất động sản", "bđs", "bds", "real estate", "nhà đất"], osm: ['["office"="estate_agent"]', '["name"~"bất động sản|nhà đất|land|realty",i]'] },
+      { id: "auto", label: "Gara Ô tô & Sửa xe", aliases: ["ô tô", "gara", "sửa xe", "xe máy", "auto"], osm: ['["shop"="car_repair"]', '["shop"="motorcycle_repair"]', '["name"~"gara|garage|ô tô|rửa xe",i]'] },
+      { id: "education", label: "Trung tâm Ngoại ngữ & Đào tạo", aliases: ["tiếng anh", "ngoại ngữ", "trung tâm", "english"], osm: ['["amenity"="language_school"]', '["amenity"="prep_school"]', '["name"~"tiếng anh|english|ielts|ngoại ngữ|academy",i]'] },
+      { id: "interior", label: "Nội thất & Xây dựng", aliases: ["nội thất", "xây dựng", "kiến trúc", "furniture", "decor"], osm: ['["shop"="furniture"]', '["shop"="interior_decoration"]', '["office"="architect"]'] },
+      { id: "printing", label: "In ấn & Quảng cáo", aliases: ["in ấn", "quảng cáo", "photo", "printing"], osm: ['["shop"="copyshop"]', '["craft"="printer"]', '["office"="advertising_agency"]'] },
+    ];
+
+    let allLeads = [];
+    let currentQueryTitle = "";
+    let activeLead = null;
+    let activeChannel = "zalo";
+    const geoCache = {};
+
+    const $ = (id) => document.getElementById(id);
+
+    function normText(s) { return (s || "").trim().toLowerCase().replace(/\s+/g, " "); }
+
+    function normVnPhone(raw) {
+      if (!raw) return "";
+      const first = raw.split(/[;/,]/)[0].trim();
+      let digits = first.replace(/[^\d+]/g, "");
+      if (digits.startsWith("+84")) digits = "0" + digits.slice(3);
+      else if (digits.startsWith("84") && digits.length >= 10) digits = "0" + digits.slice(2);
+      if (digits.length < 9 || digits.length > 12) return first;
+      return digits;
+    }
+
+    function buildZaloUrl(phone) {
+      let d = (phone || "").replace(/\D/g, "");
+      if (d.startsWith("84") && d.length >= 10) d = "0" + d.slice(2);
+      if (d.length === 10 && ["03", "05", "07", "08", "09"].includes(d.slice(0, 2))) {
+        return `https://zalo.me/${d}`;
+      }
+      return "";
+    }
+
+    function clampBbox([s, w, n, e], maxSpan = 0.14) {
+      if (n - s > maxSpan) { const m = (s + n) / 2; s = m - maxSpan / 2; n = m + maxSpan / 2; }
+      if (e - w > maxSpan) { const m = (w + e) / 2; w = m - maxSpan / 2; e = m + maxSpan / 2; }
+      return [s, w, n, e].map((v) => Number(v.toFixed(5)));
+    }
+
+    async function geocodeLocation(location) {
+      const key = normText(location);
+      if (geoCache[key]) return geoCache[key];
+      if (FALLBACK_LOCATIONS[key]) return (geoCache[key] = FALLBACK_LOCATIONS[key]);
+
+      try {
+        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(location)}`;
+        const resp = await fetch(url, { headers: { "Accept-Language": "vi,en" } });
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && data.length) {
+            const bb = data[0].boundingbox;
+            const bbox = clampBbox([+bb[0], +bb[2], +bb[1], +bb[3]]);
+            const label = (data[0].display_name || location).split(",").slice(0, 3).join(",");
+            return (geoCache[key] = [label, bbox]);
+          }
+        }
+      } catch (_) {}
+
+      for (const [k, v] of Object.entries(FALLBACK_LOCATIONS)) {
+        if (key.includes(k)) return (geoCache[key] = v);
+      }
+      throw new Error(`Không tìm thấy khu vực "${location}". Hãy thử: "Quận 1, TP.HCM", "Cầu Giấy, Hà Nội", "Đà Nẵng".`);
+    }
+
+    function matchCategory(keyword) {
+      const n = normText(keyword);
+      for (const c of CATEGORY_PRESETS) {
+        if (n === c.id || n === normText(c.label) || c.aliases.some((a) => n.includes(a) || a.includes(n))) {
+          return [c.label, c.osm];
+        }
+      }
+      const safe = keyword.trim().replace(/["\\]/g, "");
+      return [keyword.trim(), [`["name"~"${safe}",i]`]];
+    }
+
+    function scoreLead(ld, goal) {
+      let score = 25;
+      const ops = [];
+      if (ld.phone) { score += 25; ops.push("Có SĐT liên hệ ngay"); }
+      if (ld.zalo) { score += 10; ops.push("Nhắn Zalo trực tiếp"); }
+      if (ld.email) score += 10;
+      if (ld.facebook) score += 5;
+      if (!ld.website) {
+        ops.push("Chưa có Website");
+        score += goal === "web_design" ? 30 : goal === "marketing" ? 15 : 10;
+      } else {
+        if (ld.website.toLowerCase().startsWith("http://")) {
+          ops.push("Website chưa có HTTPS");
+          if (goal === "web_design" || goal === "marketing") score += 15;
+        }
+        if (goal === "marketing" || goal === "b2b_sales") score += 15;
+      }
+      if (!ld.facebook) {
+        ops.push("Chưa thấy link Facebook");
+        if (goal === "marketing") score += 10;
+      }
+      if (ld.address) score += 5;
+      ld.score = Math.min(score, 100);
+      ld.opportunities = ops;
+    }
+
+    async function searchLeadsCloud(keyword, location, goal, limit) {
+      const [locResolved, bbox] = await geocodeLocation(location);
+      const [catLabel, filters] = matchCategory(keyword);
+      const bboxStr = bbox.join(",");
+      const lines = filters.flatMap((f) => [
+        `  node${f}["name"](${bboxStr});`,
+        `  way${f}["name"](${bboxStr});`,
+      ]).join("\n");
+      const ql = `[out:json][timeout:25];\n(\n${lines}\n);\nout center ${Math.min(limit * 2, 300)};`;
+
+      let elements = null;
+      let lastErr = "";
+      for (const ep of OVERPASS_MIRRORS) {
+        try {
+          const resp = await fetch(ep, {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+            body: "data=" + encodeURIComponent(ql),
+          });
+          if (resp.ok) {
+            const json = await resp.json();
+            elements = json.elements || [];
+            break;
+          }
+          lastErr = `HTTP ${resp.status}`;
+        } catch (e) {
+          lastErr = e.message;
+        }
+      }
+      if (!elements) throw new Error(`Máy chủ bản đồ đang bận (${lastErr}). Hãy thử bấm quét lại sau vài giây.`);
+
+      const seen = new Set();
+      const leads = [];
+      for (const el of elements) {
+        const t = el.tags || {};
+        const name = (t.name || "").trim();
+        if (!name) continue;
+        const nk = normText(name);
+        if (seen.has(nk)) continue;
+        seen.add(nk);
+
+        const lat = el.lat ?? el.center?.lat ?? null;
+        const lon = el.lon ?? el.center?.lon ?? null;
+        const phone = normVnPhone(t.phone || t["contact:phone"] || t["contact:mobile"] || t.mobile || "");
+        let website = (t.website || t["contact:website"] || t.url || "").trim();
+        if (website && !/^https?:\/\//i.test(website)) website = "https://" + website;
+        let facebook = (t["contact:facebook"] || t.facebook || "").trim();
+        if (facebook && !facebook.startsWith("http")) facebook = "https://facebook.com/" + facebook.replace(/^\/+/, "");
+        const email = (t.email || t["contact:email"] || "").trim().toLowerCase();
+        const zalo = buildZaloUrl(phone);
+
+        const addrParts = [];
+        if (t["addr:housenumber"] && t["addr:street"]) addrParts.push(`${t["addr:housenumber"]} ${t["addr:street"]}`);
+        else if (t["addr:street"]) addrParts.push(t["addr:street"]);
+        else if (t["addr:full"]) addrParts.push(t["addr:full"]);
+        for (const k of ["addr:subdistrict", "addr:ward", "addr:district", "addr:city"]) {
+          if (t[k] && !addrParts.includes(t[k])) addrParts.push(t[k]);
+        }
+
+        const maps_url = lat !== null
+          ? `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + " " + location)}`;
+
+        const lead = {
+          id: `${el.type || "n"}_${el.id || leads.length}`,
+          name,
+          category: catLabel,
+          address: addrParts.join(", "),
+          phone,
+          email,
+          website,
+          facebook,
+          zalo,
+          maps_url,
+          score: 0,
+          opportunities: [],
+        };
+        scoreLead(lead, goal);
+        leads.push(lead);
+        if (leads.length >= limit) break;
+      }
+
+      leads.sort((a, b) => (b.score - a.score) || (Boolean(b.phone) - Boolean(a.phone)));
+      return { locResolved, leads };
+    }
+
+    function buildTemplateMessage(lead, serviceOffer, channel, senderName) {
+      const ops = (lead.opportunities || []).join(" ").toLowerCase();
+      let pain = "bên mình có vị trí rất đẹp và có thể kéo thêm nhiều khách tự nhiên từ kênh online";
+      if (ops.includes("chưa có website")) pain = "hiện mình chưa thấy bên mình có website riêng để khách xem bảng giá và đặt lịch trực tiếp từ Google";
+      else if (ops.includes("chưa có https")) pain = "website bên mình hiện chưa bật bảo mật HTTPS nên trình duyệt dễ cảnh báo khách mới";
+
+      const locHint = lead.address ? ` ở ${lead.address}` : "";
+      const catHint = (lead.category || "dịch vụ của anh/chị").toLowerCase();
+
+      if (channel === "email") {
+        return {
+          subject: `Gợi ý tăng khách hàng online cho ${lead.name}`,
+          message: `Chào anh/chị quản lý ${lead.name},\n\nEm là ${senderName}. Em có tìm hiểu về ${lead.name}${locHint} và nhận thấy ${pain}.\n\nHiện em đang triển khai gói ${serviceOffer} chuyên cho mảng ${catHint} — chi phí gọn nhẹ, hoàn thiện trong 3–5 ngày.\n\nNếu anh/chị quan tâm, em xin phép gửi trước 1 bản demo mẫu miễn phí dành riêng cho ${lead.name} xem thử ạ.\n\nTrân trọng,\n${senderName}`,
+          source: "template",
+        };
+      }
+      if (channel === "call") {
+        return {
+          subject: `Kịch bản gọi điện cho ${lead.name}`,
+          message: `[MỞ ĐẦU 10 GIÂY]\n"Alo, cho em hỏi đây có phải số của ${lead.name} không ạ? Em là ${senderName}, em gọi nhanh 30 giây thôi ạ."\n\n[ĐÁNH TRÚNG NHU CẦU]\n"Em vừa tìm ${lead.name} trên bản đồ thì thấy ${pain}. Bên em đang làm gói ${serviceOffer} cho mấy bên ${catHint} khu vực này."\n\n[CHỐT KẾT BẠN ZALO]\n"Em xin phép kết bạn Zalo số này gửi anh/chị xem mẫu demo miễn phí tham khảo, ưng thì làm không thì thôi ạ. Số này có dùng Zalo đúng không anh/chị?"`,
+          source: "template",
+        };
+      }
+      return {
+        subject: "",
+        message: `Chào anh/chị chủ ${lead.name} ạ 👋\nEm là ${senderName}. Em vừa thấy ${lead.name}${locHint} trên bản đồ — ${pain}.\n\nEm đang làm gói ${serviceOffer} gọn nhẹ cho mảng ${catHint}. Anh/chị có muốn em gửi xem thử 1 mẫu demo dành riêng cho ${lead.name} không ạ (em làm mẫu miễn phí, không ràng buộc)? 🙂`,
+        source: "template",
+      };
+    }
+
+    async function generateOutreachCloud(lead, serviceOffer, channel, senderName, geminiKey) {
+      if (geminiKey) {
+        try {
+          const prompt = `Viết 1 tin nhắn chào hàng tiếng Việt ngắn gọn, tự nhiên, lịch sự cho kênh ${channel.toUpperCase()}.\n- Khách hàng: ${lead.name}\n- Ngành: ${lead.category}\n- Địa chỉ: ${lead.address || "chưa rõ"}\n- Cơ hội: ${(lead.opportunities || []).join(", ")}\n- Dịch vụ chào bán: ${serviceOffer}\n- Người gửi: ${senderName}\nYêu cầu: Đề xuất gửi mẫu demo miễn phí để tăng tỷ lệ rep. Nếu là Zalo dưới 90 từ. Chỉ trả về nội dung tin nhắn.`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+            if (text) {
+              return {
+                subject: channel === "email" ? `Gợi ý tăng khách hàng cho ${lead.name}` : "",
+                message: text,
+                source: "gemini",
+              };
+            }
+          }
+        } catch (_) {}
+      }
+      return buildTemplateMessage(lead, serviceOffer, channel, senderName);
+    }
+
+    function showStatus(msg, type = "info") {
+      const bar = $("statusBar");
+      bar.textContent = msg;
+      bar.className = `status-bar status-${type}`;
+      bar.style.display = "block";
+    }
+
+    function escapeHtml(str) {
+      return (str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function getFilteredLeads() {
+      const q = $("filterText").value.trim().toLowerCase();
+      const onlyPhone = $("onlyPhone").checked;
+      const onlyNoWeb = $("onlyNoWeb").checked;
+      return allLeads.filter((ld) => {
+        if (onlyPhone && !ld.phone) return false;
+        if (onlyNoWeb && ld.website) return false;
+        if (q && !`${ld.name} ${ld.address} ${ld.phone} ${ld.email}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderTable() {
+      const leads = getFilteredLeads();
+      const tbody = $("leadsBody");
+      if (!leads.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:28px;">Không có doanh nghiệp nào khớp bộ lọc hiện tại.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = leads.map((ld) => {
+        const sc = ld.score >= 70 ? "score-hot" : ld.score >= 45 ? "score-warm" : "score-cold";
+        const opsHtml = (ld.opportunities || []).map((op) => {
+          const cls = op.includes("Chưa có") ? "tag tag-alert" : (op.includes("SĐT") || op.includes("Zalo")) ? "tag tag-ok" : "tag";
+          return `<span class="${cls}">${escapeHtml(op)}</span>`;
+        }).join("");
+        const links = [];
+        if (ld.website) links.push(`<a class="ext-link" href="${escapeHtml(ld.website)}" target="_blank" rel="noopener">🌐 Web</a>`);
+        if (ld.facebook) links.push(`<a class="ext-link" href="${escapeHtml(ld.facebook)}" target="_blank" rel="noopener">📘 FB</a>`);
+        if (ld.zalo) links.push(`<a class="ext-link" href="${escapeHtml(ld.zalo)}" target="_blank" rel="noopener">💬 Zalo</a>`);
+        if (ld.maps_url) links.push(`<a class="ext-link" href="${escapeHtml(ld.maps_url)}" target="_blank" rel="noopener">📍 Maps</a>`);
+
+        return `
+          <tr>
+            <td><span class="score-pill ${sc}">${ld.score}</span></td>
+            <td><strong>${escapeHtml(ld.name)}</strong><br/><span style="color:var(--muted);font-size:12px;">${escapeHtml(ld.address || "Chưa có địa chỉ chi tiết")}</span></td>
+            <td>${ld.phone ? `<div>📞 <strong>${escapeHtml(ld.phone)}</strong></div>` : `<div style="color:var(--muted);">— Chưa có SĐT</div>`}${ld.email ? `<div style="font-size:12px;color:#93c5fd;">✉️ ${escapeHtml(ld.email)}</div>` : ""}</td>
+            <td>${links.join("") || `<span style="color:var(--muted);">—</span>`}</td>
+            <td>${opsHtml}</td>
+            <td><button type="button" class="btn btn-outline btn-sm" onclick="openOutreach('${escapeHtml(ld.id)}')">✍️ Soạn tin</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Init category chips
+    const chipWrap = $("categoryChips");
+    CATEGORY_PRESETS.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = c.label;
+      btn.onclick = () => { $("keyword").value = c.label; };
+      chipWrap.appendChild(btn);
+    });
+
+    $("searchForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = $("searchBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Đang quét dữ liệu...";
+      showStatus("Đang truy vấn dữ liệu bản đồ thực tế (thường mất 3–10 giây)...", "info");
+      try {
+        const keyword = $("keyword").value.trim();
+        const location = $("location").value.trim();
+        const goal = $("goal").value;
+        const limit = parseInt($("limit").value, 10);
+        const { locResolved, leads } = await searchLeadsCloud(keyword, location, goal, limit);
+
+        allLeads = leads;
+        currentQueryTitle = `${keyword}_${location}`;
+        $("statTotal").textContent = leads.length;
+        $("statHot").textContent = leads.filter((l) => l.score >= 70).length;
+        $("statPhone").textContent = leads.filter((l) => l.phone).length;
+        $("statNoWeb").textContent = leads.filter((l) => !l.website).length;
+        $("statEmail").textContent = leads.filter((l) => l.email).length;
+
+        $("emptyHint").style.display = "none";
+        $("resultsSection").style.display = "block";
+        renderTable();
+        showStatus(
+          leads.length
+            ? `Đã tìm thấy ${leads.length} doanh nghiệp tại ${locResolved}. Sẵn sàng xuất Excel hoặc nhắn tin chào hàng!`
+            : `Chưa tìm thấy nhiều điểm tại ${locResolved}. Thử đổi sang quận trung tâm hoặc ngành rộng hơn (cafe, spa, nhà hàng, khách sạn).`,
+          "info"
+        );
+      } catch (err) {
+        showStatus("Lỗi: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔍 Bắt đầu quét Lead";
+      }
+    });
+
+    ["filterText", "onlyPhone", "onlyNoWeb"].forEach((id) => {
+      $(id).addEventListener("input", renderTable);
+      $(id).addEventListener("change", renderTable);
+    });
+
+    async function refreshOutreach() {
+      if (!activeLead) return;
+      $("outreachText").value = "Đang soạn nội dung...";
+      $("outreachSource").textContent = "";
+      const offer = $("serviceOffer").value.trim() || "thiết kế website & đặt lịch tự động";
+      const sender = $("senderName").value.trim() || "Mình";
+      const key = $("geminiKey").value.trim();
+      const res = await generateOutreachCloud(activeLead, offer, activeChannel, sender, key);
+      $("outreachText").value = res.message;
+      if (res.subject) {
+        $("subjectWrap").style.display = "block";
+        $("outreachSubject").value = res.subject;
+      } else {
+        $("subjectWrap").style.display = "none";
+      }
+      $("outreachSource").textContent = res.source === "gemini" ? "(Tạo bởi Gemini AI)" : "(Mẫu thông minh)";
+    }
+
+    window.openOutreach = function (leadId) {
+      activeLead = allLeads.find((l) => l.id === leadId);
+      if (!activeLead) return;
+      $("modalTitle").textContent = `Chào hàng: ${activeLead.name}`;
+      const zb = $("modalZaloLink");
+      if (activeLead.zalo) { zb.href = activeLead.zalo; zb.style.display = "inline-flex"; }
+      else zb.style.display = "none";
+      $("outreachModal").showModal();
+      refreshOutreach();
+    };
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeChannel = btn.dataset.channel;
+        refreshOutreach();
+      });
+    });
+
+    $("closeModalBtn").onclick = () => $("outreachModal").close();
+    $("regenBtn").onclick = refreshOutreach;
+    $("copyBtn").onclick = async () => {
+      const subj = $("subjectWrap").style.display !== "none" ? `Tiêu đề: ${$("outreachSubject").value}\n\n` : "";
+      await navigator.clipboard.writeText(subj + $("outreachText").value);
+      $("copyBtn").textContent = "✅ Đã Copy!";
+      setTimeout(() => ($("copyBtn").textContent = "📋 Copy nội dung"), 1500);
+    };
+
+    function buildExportRows(leads) {
+      const offer = $("serviceOffer").value.trim() || "thiết kế website & đặt lịch tự động";
+      const sender = $("senderName").value.trim() || "Mình";
+      return leads.map((ld, i) => ({
+        "STT": i + 1,
+        "Tên doanh nghiệp": ld.name,
+        "Ngành nghề": ld.category,
+        "Điểm tiềm năng": ld.score,
+        "Số điện thoại": ld.phone,
+        "Link Zalo": ld.zalo,
+        "Email": ld.email,
+        "Website": ld.website,
+        "Facebook": ld.facebook,
+        "Địa chỉ": ld.address,
+        "Cơ hội bán hàng": (ld.opportunities || []).join(" | "),
+        "Google Maps": ld.maps_url,
+        "Tin nhắn Zalo gợi ý": buildTemplateMessage(ld, offer, "zalo", sender).message,
+      }));
+    }
+
+    $("exportXlsxBtn").onclick = () => {
+      const leads = getFilteredLeads();
+      if (!leads.length) return alert("Chưa có dữ liệu để xuất!");
+      const rows = buildExportRows(leads);
+      const ws = XLSX.utils.json_to_sheet(rows);
+      ws["!cols"] = [
+        { wch: 5 }, { wch: 28 }, { wch: 20 }, { wch: 12 }, { wch: 15 },
+        { wch: 24 }, { wch: 24 }, { wch: 26 }, { wch: 24 }, { wch: 32 },
+        { wch: 32 }, { wch: 32 }, { wch: 50 }
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Danh sach Lead");
+      XLSX.writeFile(wb, `LeadHunter_${Date.now()}.xlsx`);
+    };
+
+    $("exportCsvBtn").onclick = () => {
+      const leads = getFilteredLeads();
+      if (!leads.length) return alert("Chưa có dữ liệu để xuất!");
+      const rows = buildExportRows(leads);
+      const headers = Object.keys(rows[0]);
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const csv = "\ufeff" + [headers.map(esc).join(","), ...rows.map((r) => headers.map((h) => esc(r[h])).join(","))].join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `LeadHunter_${Date.now()}.csv`;
+      a.click();
+    };
+  </script>
+</body>
+</html>
