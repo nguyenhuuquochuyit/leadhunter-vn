@@ -67,6 +67,13 @@
     .brand h1 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
     .brand p { margin: 0; font-size: 13px; color: var(--muted); }
 
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
     .badge-free {
       background: var(--green-bg);
       color: var(--green);
@@ -75,6 +82,26 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
+    }
+
+    .nav-kit-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .nav-kit-link:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
     .card {
@@ -168,6 +195,7 @@
       font-weight: 600;
       font-size: 14px;
       cursor: pointer;
+      text-decoration: none;
       transition: background 0.15s, opacity 0.15s;
     }
     .btn-primary { background: var(--primary); color: #fff; }
@@ -177,11 +205,13 @@
     .btn-success:hover { background: #15803d; }
     .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { background: var(--surface-2); }
+    .btn-demo { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4); }
+    .btn-demo:hover { background: rgba(168, 85, 247, 0.28); color: #f3e8ff; }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
       margin-bottom: 20px;
     }
@@ -204,6 +234,28 @@
     }
     .filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .filter-group input { width: 220px; padding: 7px 10px; font-size: 13px; }
+    .filter-group select { width: auto; min-width: 155px; padding: 7px 10px; font-size: 13px; }
+
+    .crm-select {
+      width: auto;
+      min-width: 112px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .crm-moi { background: var(--surface-2); color: #cbd5e1; border-color: var(--border); }
+    .crm-da-nhan { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border-color: rgba(59, 130, 246, 0.45); }
+    .crm-quan-tam { background: var(--yellow-bg); color: #fde047; border-color: rgba(234, 179, 8, 0.45); }
+    .crm-da-chot { background: var(--green-bg); color: #86efac; border-color: rgba(34, 197, 94, 0.45); }
+    .crm-bo-qua { background: var(--red-bg); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+
+    .action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
 
     .table-wrap {
       overflow-x: auto;
@@ -310,7 +362,10 @@
           <p>Quét khách hàng tiềm năng • Chấm điểm cơ hội • Soạn tin chào hàng &amp; Xuất Excel</p>
         </div>
       </div>
-      <span class="badge-free">☁️ Chạy trực tiếp trên Cloud • 0đ</span>
+      <div class="header-actions">
+        <a href="sales-kit.html" target="_blank" rel="noopener" class="nav-kit-link">📘 Kịch bản chốt khách</a>
+        <span class="badge-free">☁️ Chạy trực tiếp trên Cloud • 0đ</span>
+      </div>
     </header>
 
     <section class="card">
@@ -360,6 +415,10 @@
               <label for="geminiKey">Gemini API Key (không bắt buộc)</label>
               <input id="geminiKey" type="password" placeholder="Để trống sẽ dùng mẫu thông minh miễn phí" />
             </div>
+            <div>
+              <label for="demoBaseUrl">Link trang Demo mẫu</label>
+              <input id="demoBaseUrl" type="url" value="https://nguyenhuuquochuyit.github.io/leadhunter-vn/demo-spa.html" placeholder="https://.../demo-spa.html" />
+            </div>
           </div>
         </details>
 
@@ -379,12 +438,22 @@
         <div class="stat-box"><div class="stat-label">Có Số điện thoại</div><div class="stat-val" style="color: #60a5fa;" id="statPhone">0</div></div>
         <div class="stat-box"><div class="stat-label">Chưa có Website</div><div class="stat-val" style="color: var(--yellow);" id="statNoWeb">0</div></div>
         <div class="stat-box"><div class="stat-label">Có Email công khai</div><div class="stat-val" id="statEmail">0</div></div>
+        <div class="stat-box"><div class="stat-label">CRM • Đã nhắn</div><div class="stat-val" style="color: #93c5fd;" id="statContacted">0</div></div>
+        <div class="stat-box"><div class="stat-label">CRM • Đã chốt</div><div class="stat-val" style="color: #4ade80;" id="statClosed">0</div></div>
       </div>
 
       <div class="card" style="padding: 16px;">
         <div class="toolbar">
           <div class="filter-group">
             <input id="filterText" type="text" placeholder="Lọc theo tên, địa chỉ, SĐT..." />
+            <select id="filterCrm" aria-label="Lọc trạng thái CRM">
+              <option value="all">Tất cả trạng thái CRM</option>
+              <option value="Mới">Mới</option>
+              <option value="Đã nhắn">Đã nhắn</option>
+              <option value="Quan tâm">Quan tâm</option>
+              <option value="Đã chốt">Đã chốt</option>
+              <option value="Bỏ qua">Bỏ qua</option>
+            </select>
             <label class="checkbox-label"><input id="onlyPhone" type="checkbox" /> Chỉ có SĐT</label>
             <label class="checkbox-label"><input id="onlyNoWeb" type="checkbox" /> Chưa có Web</label>
           </div>
@@ -403,6 +472,7 @@
                 <th>Liên hệ (SĐT / Email)</th>
                 <th>Kênh Online</th>
                 <th>Cơ hội bán hàng</th>
+                <th>Trạng thái CRM</th>
                 <th>Hành động</th>
               </tr>
             </thead>
@@ -434,7 +504,10 @@
     <label for="outreachText">Nội dung gợi ý <span id="outreachSource" style="color: var(--green);"></span></label>
     <textarea id="outreachText" rows="9"></textarea>
     <div class="row-between">
-      <a id="modalZaloLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="display: none;">Mở Zalo khách</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a id="modalZaloLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="display: none;">💬 Mở Zalo khách</a>
+        <a id="modalDemoLink" href="#" target="_blank" rel="noopener" class="btn btn-demo btn-sm" style="display: none;">🎁 Mở Demo riêng</a>
+      </div>
       <div style="display: flex; gap: 8px; margin-left: auto;">
         <button type="button" class="btn btn-outline btn-sm" id="regenBtn">✨ Tạo lại</button>
         <button type="button" class="btn btn-primary btn-sm" id="copyBtn">📋 Copy nội dung</button>
@@ -482,6 +555,11 @@
       { id: "printing", label: "In ấn & Quảng cáo", aliases: ["in ấn", "quảng cáo", "photo", "printing"], osm: ['["shop"="copyshop"]', '["craft"="printer"]', '["office"="advertising_agency"]'] },
     ];
 
+    const DEFAULT_DEMO_URL = "https://nguyenhuuquochuyit.github.io/leadhunter-vn/demo-spa.html";
+    const CRM_STORAGE_KEY = "leadhunter_crm_statuses_v1";
+    const SETTINGS_STORAGE_KEY = "leadhunter_settings_v1";
+    const CRM_STATUSES = ["Mới", "Đã nhắn", "Quan tâm", "Đã chốt", "Bỏ qua"];
+
     let allLeads = [];
     let currentQueryTitle = "";
     let activeLead = null;
@@ -491,6 +569,82 @@
     const $ = (id) => document.getElementById(id);
 
     function normText(s) { return (s || "").trim().toLowerCase().replace(/\s+/g, " "); }
+
+    function loadCrmMap() {
+      try {
+        const raw = localStorage.getItem(CRM_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveCrmMap(map) {
+      try {
+        localStorage.setItem(CRM_STORAGE_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    function getLeadStatus(lead) {
+      if (!lead) return "Mới";
+      const map = loadCrmMap();
+      const byId = lead.id ? map[lead.id] : "";
+      const byName = lead.name ? map["name:" + normText(lead.name)] : "";
+      const val = byId || byName || "Mới";
+      return CRM_STATUSES.includes(val) ? val : "Mới";
+    }
+
+    function setLeadStatus(lead, status) {
+      if (!lead || !CRM_STATUSES.includes(status)) return;
+      const map = loadCrmMap();
+      if (lead.id) map[lead.id] = status;
+      if (lead.name) map["name:" + normText(lead.name)] = status;
+      saveCrmMap(map);
+    }
+
+    function crmStatusClass(status) {
+      switch (status) {
+        case "Đã nhắn": return "crm-da-nhan";
+        case "Quan tâm": return "crm-quan-tam";
+        case "Đã chốt": return "crm-da-chot";
+        case "Bỏ qua": return "crm-bo-qua";
+        default: return "crm-moi";
+      }
+    }
+
+    function buildDemoUrl(lead) {
+      const base = ($("demoBaseUrl")?.value || "").trim() || DEFAULT_DEMO_URL;
+      const sep = base.includes("?") ? "&" : "?";
+      const params = new URLSearchParams({
+        shop: lead?.name || "",
+        phone: lead?.phone || "",
+        addr: lead?.address || "",
+        cat: lead?.category || "",
+      });
+      return `${base}${sep}${params.toString()}`;
+    }
+
+    function loadSavedSettings() {
+      try {
+        const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (s.senderName) $("senderName").value = s.senderName;
+        if (s.serviceOffer) $("serviceOffer").value = s.serviceOffer;
+        if (s.demoBaseUrl) $("demoBaseUrl").value = s.demoBaseUrl;
+      } catch (_) {}
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({
+          senderName: $("senderName").value.trim(),
+          serviceOffer: $("serviceOffer").value.trim(),
+          demoBaseUrl: $("demoBaseUrl").value.trim() || DEFAULT_DEMO_URL,
+        }));
+      } catch (_) {}
+    }
 
     function normVnPhone(raw) {
       if (!raw) return "";
@@ -673,32 +827,34 @@
 
       const locHint = lead.address ? ` ở ${lead.address}` : "";
       const catHint = (lead.category || "dịch vụ của anh/chị").toLowerCase();
+      const demoUrl = buildDemoUrl(lead);
 
       if (channel === "email") {
         return {
           subject: `Gợi ý tăng khách hàng online cho ${lead.name}`,
-          message: `Chào anh/chị quản lý ${lead.name},\n\nEm là ${senderName}. Em có tìm hiểu về ${lead.name}${locHint} và nhận thấy ${pain}.\n\nHiện em đang triển khai gói ${serviceOffer} chuyên cho mảng ${catHint} — chi phí gọn nhẹ, hoàn thiện trong 3–5 ngày.\n\nNếu anh/chị quan tâm, em xin phép gửi trước 1 bản demo mẫu miễn phí dành riêng cho ${lead.name} xem thử ạ.\n\nTrân trọng,\n${senderName}`,
+          message: `Chào anh/chị quản lý ${lead.name},\n\nEm là ${senderName}. Em có tìm hiểu về ${lead.name}${locHint} và nhận thấy ${pain}.\n\nHiện em đang triển khai gói ${serviceOffer} chuyên cho mảng ${catHint} — chi phí gọn nhẹ, hoàn thiện trong 3–5 ngày.\n\nEm đã dựng sẵn 1 bản demo mẫu dành riêng cho ${lead.name}, anh/chị có thể bấm xem trực tiếp tại đây ạ:\n👉 ${demoUrl}\n\nNếu anh/chị thấy phù hợp, em xin phép trao đổi thêm để chỉnh sửa theo đúng phong cách của ${lead.name} ạ.\n\nTrân trọng,\n${senderName}`,
           source: "template",
         };
       }
       if (channel === "call") {
         return {
           subject: `Kịch bản gọi điện cho ${lead.name}`,
-          message: `[MỞ ĐẦU 10 GIÂY]\n"Alo, cho em hỏi đây có phải số của ${lead.name} không ạ? Em là ${senderName}, em gọi nhanh 30 giây thôi ạ."\n\n[ĐÁNH TRÚNG NHU CẦU]\n"Em vừa tìm ${lead.name} trên bản đồ thì thấy ${pain}. Bên em đang làm gói ${serviceOffer} cho mấy bên ${catHint} khu vực này."\n\n[CHỐT KẾT BẠN ZALO]\n"Em xin phép kết bạn Zalo số này gửi anh/chị xem mẫu demo miễn phí tham khảo, ưng thì làm không thì thôi ạ. Số này có dùng Zalo đúng không anh/chị?"`,
+          message: `[MỞ ĐẦU 10 GIÂY]\n"Alo, cho em hỏi đây có phải số của ${lead.name} không ạ? Em là ${senderName}, em gọi nhanh 30 giây thôi ạ."\n\n[ĐÁNH TRÚNG NHU CẦU]\n"Em vừa tìm ${lead.name} trên bản đồ thì thấy ${pain}. Bên em đang làm gói ${serviceOffer} cho mấy bên ${catHint} khu vực này."\n\n[CHỐT KẾT BẠN ZALO]\n"Em đã dựng sẵn 1 link demo riêng cho ${lead.name} rồi, em xin phép kết bạn Zalo số này gửi anh/chị xem mẫu miễn phí tham khảo, ưng thì làm không thì thôi ạ. Số này có dùng Zalo đúng không anh/chị?"\n\n[LINK DEMO GỬI QUA ZALO]\n${demoUrl}`,
           source: "template",
         };
       }
       return {
         subject: "",
-        message: `Chào anh/chị chủ ${lead.name} ạ 👋\nEm là ${senderName}. Em vừa thấy ${lead.name}${locHint} trên bản đồ — ${pain}.\n\nEm đang làm gói ${serviceOffer} gọn nhẹ cho mảng ${catHint}. Anh/chị có muốn em gửi xem thử 1 mẫu demo dành riêng cho ${lead.name} không ạ (em làm mẫu miễn phí, không ràng buộc)? 🙂`,
+        message: `Chào anh/chị chủ ${lead.name} ạ 👋\nEm là ${senderName}. Em vừa thấy ${lead.name}${locHint} trên bản đồ — ${pain}.\n\nEm có dựng sẵn 1 mẫu demo dành riêng cho ${lead.name}, anh/chị bấm xem thử tại đây ạ:\n👉 ${demoUrl}\n\nEm đang làm gói ${serviceOffer} gọn nhẹ cho mảng ${catHint}. Anh/chị xem thử nếu ưng mình trao đổi thêm nhé (xem mẫu miễn phí, không ràng buộc) 🙂`,
         source: "template",
       };
     }
 
     async function generateOutreachCloud(lead, serviceOffer, channel, senderName, geminiKey) {
+      const demoUrl = buildDemoUrl(lead);
       if (geminiKey) {
         try {
-          const prompt = `Viết 1 tin nhắn chào hàng tiếng Việt ngắn gọn, tự nhiên, lịch sự cho kênh ${channel.toUpperCase()}.\n- Khách hàng: ${lead.name}\n- Ngành: ${lead.category}\n- Địa chỉ: ${lead.address || "chưa rõ"}\n- Cơ hội: ${(lead.opportunities || []).join(", ")}\n- Dịch vụ chào bán: ${serviceOffer}\n- Người gửi: ${senderName}\nYêu cầu: Đề xuất gửi mẫu demo miễn phí để tăng tỷ lệ rep. Nếu là Zalo dưới 90 từ. Chỉ trả về nội dung tin nhắn.`;
+          const prompt = `Viết 1 tin nhắn chào hàng tiếng Việt ngắn gọn, tự nhiên, lịch sự cho kênh ${channel.toUpperCase()}.\n- Khách hàng: ${lead.name}\n- Ngành: ${lead.category}\n- Địa chỉ: ${lead.address || "chưa rõ"}\n- Cơ hội: ${(lead.opportunities || []).join(", ")}\n- Dịch vụ chào bán: ${serviceOffer}\n- Người gửi: ${senderName}\n- Link demo riêng cho khách: ${demoUrl}\nYêu cầu: Đính kèm nguyên văn link demo riêng ở trên để khách bấm xem ngay. Nếu là Zalo dưới 100 từ. Chỉ trả về nội dung tin nhắn.`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -706,8 +862,11 @@
           });
           if (res.ok) {
             const data = await res.json();
-            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+            let text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
             if (text) {
+              if ((channel === "zalo" || channel === "email") && !text.includes(demoUrl)) {
+                text += `\n\n👉 Xem bản demo riêng cho ${lead.name}: ${demoUrl}`;
+              }
               return {
                 subject: channel === "email" ? `Gợi ý tăng khách hàng cho ${lead.name}` : "",
                 message: text,
@@ -733,21 +892,46 @@
 
     function getFilteredLeads() {
       const q = $("filterText").value.trim().toLowerCase();
+      const crmFilter = $("filterCrm").value;
       const onlyPhone = $("onlyPhone").checked;
       const onlyNoWeb = $("onlyNoWeb").checked;
       return allLeads.filter((ld) => {
         if (onlyPhone && !ld.phone) return false;
         if (onlyNoWeb && ld.website) return false;
+        if (crmFilter !== "all" && getLeadStatus(ld) !== crmFilter) return false;
         if (q && !`${ld.name} ${ld.address} ${ld.phone} ${ld.email}`.toLowerCase().includes(q)) return false;
         return true;
       });
     }
 
+    function updateStats() {
+      $("statTotal").textContent = allLeads.length;
+      $("statHot").textContent = allLeads.filter((l) => l.score >= 70).length;
+      $("statPhone").textContent = allLeads.filter((l) => l.phone).length;
+      $("statNoWeb").textContent = allLeads.filter((l) => !l.website).length;
+      $("statEmail").textContent = allLeads.filter((l) => l.email).length;
+      $("statContacted").textContent = allLeads.filter((l) => getLeadStatus(l) === "Đã nhắn").length;
+      $("statClosed").textContent = allLeads.filter((l) => getLeadStatus(l) === "Đã chốt").length;
+    }
+
+    window.onCrmStatusChange = function (leadId, newStatus, selectEl) {
+      const lead = allLeads.find((l) => l.id === leadId);
+      if (!lead) return;
+      setLeadStatus(lead, newStatus);
+      if (selectEl) {
+        selectEl.className = `crm-select ${crmStatusClass(newStatus)}`;
+      }
+      updateStats();
+      if ($("filterCrm").value !== "all") {
+        renderTable();
+      }
+    };
+
     function renderTable() {
       const leads = getFilteredLeads();
       const tbody = $("leadsBody");
       if (!leads.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:28px;">Không có doanh nghiệp nào khớp bộ lọc hiện tại.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px;">Không có doanh nghiệp nào khớp bộ lọc hiện tại.</td></tr>`;
         return;
       }
       tbody.innerHTML = leads.map((ld) => {
@@ -762,6 +946,12 @@
         if (ld.zalo) links.push(`<a class="ext-link" href="${escapeHtml(ld.zalo)}" target="_blank" rel="noopener">💬 Zalo</a>`);
         if (ld.maps_url) links.push(`<a class="ext-link" href="${escapeHtml(ld.maps_url)}" target="_blank" rel="noopener">📍 Maps</a>`);
 
+        const demoUrl = buildDemoUrl(ld);
+        const status = getLeadStatus(ld);
+        const statusOptions = CRM_STATUSES.map((st) =>
+          `<option value="${escapeHtml(st)}"${st === status ? " selected" : ""}>${escapeHtml(st)}</option>`
+        ).join("");
+
         return `
           <tr>
             <td><span class="score-pill ${sc}">${ld.score}</span></td>
@@ -769,7 +959,17 @@
             <td>${ld.phone ? `<div>📞 <strong>${escapeHtml(ld.phone)}</strong></div>` : `<div style="color:var(--muted);">— Chưa có SĐT</div>`}${ld.email ? `<div style="font-size:12px;color:#93c5fd;">✉️ ${escapeHtml(ld.email)}</div>` : ""}</td>
             <td>${links.join("") || `<span style="color:var(--muted);">—</span>`}</td>
             <td>${opsHtml}</td>
-            <td><button type="button" class="btn btn-outline btn-sm" onclick="openOutreach('${escapeHtml(ld.id)}')">✍️ Soạn tin</button></td>
+            <td>
+              <select class="crm-select ${crmStatusClass(status)}" onchange="onCrmStatusChange('${escapeHtml(ld.id)}', this.value, this)">
+                ${statusOptions}
+              </select>
+            </td>
+            <td>
+              <div class="action-btns">
+                <a class="btn btn-demo btn-sm" href="${escapeHtml(demoUrl)}" target="_blank" rel="noopener">🎁 Demo riêng</a>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openOutreach('${escapeHtml(ld.id)}')">✍️ Soạn tin</button>
+              </div>
+            </td>
           </tr>
         `;
       }).join("");
@@ -801,11 +1001,7 @@
 
         allLeads = leads;
         currentQueryTitle = `${keyword}_${location}`;
-        $("statTotal").textContent = leads.length;
-        $("statHot").textContent = leads.filter((l) => l.score >= 70).length;
-        $("statPhone").textContent = leads.filter((l) => l.phone).length;
-        $("statNoWeb").textContent = leads.filter((l) => !l.website).length;
-        $("statEmail").textContent = leads.filter((l) => l.email).length;
+        updateStats();
 
         $("emptyHint").style.display = "none";
         $("resultsSection").style.display = "block";
@@ -824,10 +1020,19 @@
       }
     });
 
-    ["filterText", "onlyPhone", "onlyNoWeb"].forEach((id) => {
+    ["filterText", "filterCrm", "onlyPhone", "onlyNoWeb"].forEach((id) => {
       $(id).addEventListener("input", renderTable);
       $(id).addEventListener("change", renderTable);
     });
+
+    ["senderName", "serviceOffer", "demoBaseUrl"].forEach((id) => {
+      $(id).addEventListener("change", () => {
+        saveSettings();
+        if (allLeads.length) renderTable();
+      });
+    });
+
+    loadSavedSettings();
 
     async function refreshOutreach() {
       if (!activeLead) return;
@@ -854,6 +1059,9 @@
       const zb = $("modalZaloLink");
       if (activeLead.zalo) { zb.href = activeLead.zalo; zb.style.display = "inline-flex"; }
       else zb.style.display = "none";
+      const db = $("modalDemoLink");
+      db.href = buildDemoUrl(activeLead);
+      db.style.display = "inline-flex";
       $("outreachModal").showModal();
       refreshOutreach();
     };
@@ -884,6 +1092,7 @@
         "Tên doanh nghiệp": ld.name,
         "Ngành nghề": ld.category,
         "Điểm tiềm năng": ld.score,
+        "Trạng thái CRM": getLeadStatus(ld),
         "Số điện thoại": ld.phone,
         "Link Zalo": ld.zalo,
         "Email": ld.email,
@@ -892,6 +1101,7 @@
         "Địa chỉ": ld.address,
         "Cơ hội bán hàng": (ld.opportunities || []).join(" | "),
         "Google Maps": ld.maps_url,
+        "Link Demo riêng": buildDemoUrl(ld),
         "Tin nhắn Zalo gợi ý": buildTemplateMessage(ld, offer, "zalo", sender).message,
       }));
     }
@@ -902,9 +1112,9 @@
       const rows = buildExportRows(leads);
       const ws = XLSX.utils.json_to_sheet(rows);
       ws["!cols"] = [
-        { wch: 5 }, { wch: 28 }, { wch: 20 }, { wch: 12 }, { wch: 15 },
-        { wch: 24 }, { wch: 24 }, { wch: 26 }, { wch: 24 }, { wch: 32 },
-        { wch: 32 }, { wch: 32 }, { wch: 50 }
+        { wch: 5 }, { wch: 28 }, { wch: 20 }, { wch: 12 }, { wch: 14 },
+        { wch: 15 }, { wch: 24 }, { wch: 24 }, { wch: 26 }, { wch: 24 },
+        { wch: 32 }, { wch: 32 }, { wch: 32 }, { wch: 48 }, { wch: 56 }
       ];
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, "Danh sach Lead");
