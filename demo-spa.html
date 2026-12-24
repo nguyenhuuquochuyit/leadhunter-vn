@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Trải nghiệm dịch vụ chăm sóc sắc đẹp &amp; thư giãn cao cấp, đặt lịch nhanh chóng, minh bạch chi phí." />
+  <title>Aura Spa &amp; Clinic — Spa &amp; Chăm sóc sắc đẹp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-sand: #F2EAE0;
+      --bg-card: #FFFFFF;
+      --ink-primary: #1F1A17;
+      --ink-secondary: #5A514B;
+      --ink-muted: #847870;
+      --gold: #A97C3A;
+      --gold-dark: #8A6126;
+      --gold-soft: #F6ECD9;
+      --sage: #2F5D4A;
+      --sage-soft: #E8F2ED;
+      --zalo: #0068FF;
+      --zalo-dark: #0054CC;
+      --border: #E8DFD3;
+      --shadow-sm: 0 4px 16px rgba(31, 26, 23, 0.05);
+      --shadow-md: 0 12px 32px rgba(31, 26, 23, 0.08);
+      --shadow-lg: 0 20px 50px rgba(31, 26, 23, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-cream);
+      color: var(--ink-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ========== PREVIEW BANNER ========== */
+    .preview-banner {
+      background: linear-gradient(90deg, #1F1A17 0%, #2D241E 100%);
+      color: #FAF7F2;
+      font-size: 13px;
+      line-height: 1.45;
+      border-bottom: 1px solid rgba(169, 124, 58, 0.35);
+      position: relative;
+      z-index: 60;
+    }
+
+    .preview-banner.is-hidden {
+      display: none;
+    }
+
+    .preview-banner__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .preview-banner__text {
+      flex: 1;
+    }
+
+    .preview-banner__shop {
+      color: #E7C486;
+      font-weight: 600;
+    }
+
+    .preview-banner__cta {
+      color: #E7C486;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+      margin-left: 4px;
+    }
+
+    .preview-banner__cta:hover {
+      color: #FFF2D6;
+    }
+
+    .preview-banner__close {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FAF7F2;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .preview-banner__close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ========== HEADER / NAVBAR ========== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand__mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(169, 124, 58, 0.28);
+    }
+
+    .brand__info {
+      min-width: 0;
+    }
+
+    .brand__name {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 210px;
+    }
+
+    .brand__cat {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 210px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ========== BUTTONS ========== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(169, 124, 58, 0.28);
+    }
+
+    .btn--primary:hover {
+      box-shadow: 0 10px 24px rgba(169, 124, 58, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .btn--zalo {
+      background: var(--zalo);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(0, 104, 255, 0.22);
+    }
+
+    .btn--zalo:hover {
+      background: var(--zalo-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn--outline {
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      border-color: var(--border);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    .btn--sm {
+      padding: 9px 16px;
+      font-size: 13px;
+    }
+
+    .btn--lg {
+      padding: 15px 26px;
+      font-size: 15px;
+    }
+
+    .btn--full {
+      width: 100%;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      padding: 44px 0 56px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(169, 124, 58, 0.12), transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(47, 93, 74, 0.08), transparent 45%),
+        var(--bg-cream);
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero__badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .hero__title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 6vw, 52px);
+      line-height: 1.16;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero__title-accent {
+      color: var(--gold-dark);
+      font-style: italic;
+    }
+
+    .hero__subtitle {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero__cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .hero__meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero__meta-item svg {
+      color: var(--sage);
+      flex-shrink: 0;
+    }
+
+    /* Hero Luxury Visual Card */
+    .hero-card {
+      background: linear-gradient(155deg, #2A211C 0%, #3E3027 55%, #1F1A17 100%);
+      color: #FAF7F2;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid rgba(231, 196, 134, 0.25);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(231, 196, 134, 0.22) 0%, transparent 70%);
+      top: -80px;
+      right: -60px;
+      pointer-events: none;
+    }
+
+    .hero-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(47, 93, 74, 0.35);
+      border: 1px solid rgba(110, 211, 166, 0.35);
+      color: #C7F5DF;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-pill__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #F6D89B;
+    }
+
+    .hero-card__emblem {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: rgba(231, 196, 134, 0.14);
+      border: 1px solid rgba(231, 196, 134, 0.35);
+      display: grid;
+      place-items: center;
+      color: #E7C486;
+      margin-bottom: 18px;
+    }
+
+    .hero-card__heading {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      color: #FFFDF9;
+    }
+
+    .hero-card__desc {
+      font-size: 14px;
+      color: rgba(250, 247, 242, 0.78);
+      margin-bottom: 22px;
+    }
+
+    .hero-card__info-list {
+      display: grid;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+    }
+
+    .hero-card__info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: rgba(250, 247, 242, 0.9);
+    }
+
+    .hero-card__info-row svg {
+      color: #E7C486;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ========== TRUST STATS ========== */
+    .stats-section {
+      padding: 20px 0 40px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 8px;
+    }
+
+    .stat-item__value {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .stat-item__label {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* ========== SECTION COMMON ========== */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section--sand {
+      background: var(--bg-sand);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 4.5vw, 38px);
+      line-height: 1.22;
+      color: var(--ink-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+
+    /* ========== SERVICES & PRICING ========== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(169, 124, 58, 0.45);
+    }
+
+    .service-card--featured {
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFFFFF 100%);
+    }
+
+    .service-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .service-card__tag {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-sand);
+      color: var(--ink-secondary);
+    }
+
+    .service-card--featured .service-card__tag {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+    }
+
+    .service-card__duration {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .service-card__title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .service-card__desc {
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .service-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .service-card__price-label {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .service-card__price {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
+    /* ========== WHY CHOOSE US ========== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-card__icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .feature-card__title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink-primary);
+    }
+
+    .feature-card__desc {
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    /* ========== REVIEWS ========== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .review-card__stars {
+      color: #D99B26;
+      display: flex;
+      gap: 3px;
+      margin-bottom: 12px;
+    }
+
+    .review-card__quote {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .review-card__author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--bg-sand);
+    }
+
+    .review-card__avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-sand);
+      color: var(--gold-dark);
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .review-card__name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .review-card__service {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* ========== BOOKING SECTION ========== */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .booking-info {
+      background: linear-gradient(155deg, #251E19 0%, #372B23 100%);
+      color: #FAF7F2;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .booking-info__title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .booking-info__desc {
+      font-size: 14px;
+      color: rgba(250, 247, 242, 0.8);
+      margin-bottom: 24px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .contact-item__icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(231, 196, 134, 0.16);
+      color: #E7C486;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item__label {
+      display: block;
+      font-size: 12px;
+      color: rgba(250, 247, 242, 0.65);
+    }
+
+    .contact-item__value {
+      font-weight: 600;
+      color: #FFFDF9;
+    }
+
+    .booking-info__promo {
+      background: rgba(231, 196, 134, 0.14);
+      border: 1px dashed rgba(231, 196, 134, 0.45);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #F6DFB3;
+    }
+
+    .booking-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #FCFBF9;
+      color: var(--ink-primary);
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(169, 124, 58, 0.15);
+      background: #FFFFFF;
+    }
+
+    .form-error {
+      font-size: 12px;
+      color: #C0392B;
+      display: none;
+    }
+
+    .form-error.is-visible {
+      display: block;
+    }
+
+    .booking-confirmation {
+      display: none;
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    .booking-confirmation.is-visible {
+      display: block;
+    }
+
+    .booking-confirmation__icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      color: var(--sage);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+    }
+
+    .booking-confirmation__title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: var(--ink-primary);
+    }
+
+    .booking-confirmation__desc {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-bottom: 20px;
+    }
+
+    .booking-summary {
+      text-align: left;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .booking-summary__row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .booking-summary__key {
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .booking-summary__val {
+      font-weight: 600;
+      color: var(--ink-primary);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .booking-confirmation__actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .copy-feedback {
+      font-size: 12px;
+      color: var(--sage);
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    /* ========== FOOTER ========== */
+    .site-footer {
+      background: #1B1613;
+      color: rgba(250, 247, 242, 0.82);
+      padding: 48px 0 96px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer__brand-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: #FFFDF9;
+      margin-bottom: 6px;
+    }
+
+    .footer__cat {
+      font-size: 13px;
+      color: #E7C486;
+      margin-bottom: 12px;
+    }
+
+    .footer__desc {
+      font-size: 14px;
+      color: rgba(250, 247, 242, 0.68);
+      max-width: 360px;
+    }
+
+    .footer__heading {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFDF9;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .footer__list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .footer__link {
+      color: rgba(250, 247, 242, 0.8);
+      transition: color 0.18s ease;
+    }
+
+    .footer__link:hover {
+      color: #E7C486;
+    }
+
+    .footer__bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(250, 247, 242, 0.55);
+    }
+
+    /* ========== FLOATING ACTION BUTTONS ========== */
+    .fab-group {
+      position: fixed;
+      right: 16px;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 55;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fab {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease;
+      position: relative;
+    }
+
+    .fab:hover {
+      transform: scale(1.06);
+    }
+
+    .fab--zalo {
+      background: var(--zalo);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .fab--call {
+      background: var(--sage);
+      animation: pulse-ring 2.2s infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(47, 93, 74, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(47, 93, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(47, 93, 74, 0); }
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (min-width: 640px) {
+      .hero__cta-group {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer__bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .brand__name, .brand__cat {
+        max-width: 280px;
+      }
+
+      .hero {
+        padding: 72px 0 80px;
+      }
+
+      .hero__grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .reviews-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .booking-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 32px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+      }
+
+      .site-footer {
+        padding-bottom: 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Preview Banner -->
+  <div id="preview-banner" class="preview-banner" role="region" aria-label="Thông báo bản xem trước">
+    <div class="preview-banner__inner">
+      <div class="preview-banner__text">
+        <span>✨ Bản demo website mẫu thiết kế riêng cho </span>
+        <span class="preview-banner__shop" data-shop>Aura Spa &amp; Clinic</span>
+        <span> — Muốn sở hữu web này chỉ trong 48h?</span>
+        <a class="preview-banner__cta" href="#booking">Liên hệ ngay</a>
+      </div>
+      <button id="hide-banner-btn" type="button" class="preview-banner__close" aria-label="Ẩn thanh xem trước">
+        Ẩn xem trước ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+        <div class="brand__mark" id="brand-monogram" aria-hidden="true">A</div>
+        <div class="brand__info">
+          <div class="brand__name" data-shop>Aura Spa &amp; Clinic</div>
+          <div class="brand__cat" data-cat>Spa &amp; Chăm sóc sắc đẹp</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#services">Dịch vụ &amp; Bảng giá</a>
+        <a href="#why-us">Ưu điểm</a>
+        <a href="#reviews">Khách hàng</a>
+        <a href="#booking">Liên hệ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#booking" class="btn btn--primary btn--sm">Đặt lịch ngay</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="hero__badge">
+            <span class="hero__badge-dot" aria-hidden="true"></span>
+            <span data-cat>Spa &amp; Chăm sóc sắc đẹp</span>
+          </div>
+
+          <h1 class="hero__title">
+            Nâng tầm trải nghiệm chăm sóc chuẩn cao cấp tại
+            <span class="hero__title-accent" data-shop>Aura Spa &amp; Clinic</span>
+          </h1>
+
+          <p class="hero__subtitle">
+            Liệu trình cá nhân hóa theo nhu cầu riêng, không gian thư giãn tinh tế cùng đội ngũ chuyên viên tận tâm giúp bạn tự tin tỏa sáng mỗi ngày.
+          </p>
+
+          <div class="hero__cta-group">
+            <a href="#booking" class="btn btn--primary btn--lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Đặt lịch hẹn ngay
+            </a>
+            <a href="https://zalo.me/0901234567" target="_blank" rel="noopener noreferrer" class="btn btn--zalo btn--lg" data-zalo-link>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Tư vấn qua Zalo
+            </a>
+          </div>
+
+          <div class="hero__meta">
+            <span class="hero__meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Tư vấn 1:1 miễn phí
+            </span>
+            <span class="hero__meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Báo giá minh bạch
+            </span>
+            <span class="hero__meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Không phát sinh chi phí
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Thông tin nổi bật của cơ sở">
+          <div class="hero-card__top">
+            <span class="status-pill">
+              <span class="status-pill__dot" aria-hidden="true"></span>
+              Mở cửa 08:30 – 20:30
+            </span>
+            <span class="rating-pill">★ 4.9 / 5.0</span>
+          </div>
+
+          <div class="hero-card__emblem" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/></svg>
+          </div>
+
+          <h2 class="hero-card__heading">Ưu đãi đặc biệt cho khách đặt lịch online</h2>
+          <p class="hero-card__desc">
+            Giữ chỗ ưu tiên không cần chờ đợi &amp; nhận ngay gói soi khám / tư vấn chuyên sâu hoàn toàn miễn phí.
+          </p>
+
+          <div class="hero-card__info-list">
+            <div class="hero-card__info-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-addr>123 Nguyễn Huệ, Quận 1, TP.HCM</span>
+            </div>
+            <div class="hero-card__info-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:0901234567" data-tel-link><span data-phone>0901234567</span></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Trust Stats -->
+    <section class="stats-section" aria-label="Thống kê độ tin cậy">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-item__value">5.000+</div>
+            <div class="stat-item__label">Khách hàng tin chọn</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__value">4.9/5</div>
+            <div class="stat-item__label">Đánh giá hài lòng</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__value">100%</div>
+            <div class="stat-item__label">Chuyên viên chứng chỉ</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__value">10+ năm</div>
+            <div class="stat-item__label">Kinh nghiệm chuyên sâu</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Pricing -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Dịch vụ &amp; Bảng giá</span>
+          <h2 class="section-title">Liệu trình nổi bật được yêu thích nhất</h2>
+          <p class="section-desc">
+            Chi phí niêm yết công khai, rõ ràng ngay từ đầu. Chọn dịch vụ phù hợp để đặt lịch nhanh chóng.
+          </p>
+        </div>
+
+        <div id="services-grid" class="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="section section--sand">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Vì sao chọn chúng tôi</span>
+          <h2 class="section-title">Cam kết chất lượng tại <span data-shop>Aura Spa &amp; Clinic</span></h2>
+          <p class="section-desc">
+            Mỗi trải nghiệm đều được chăm chút tỉ mỉ từ không gian, quy trình cho đến sự an toàn lâu dài của khách hàng.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h3 class="feature-card__title">Quy trình chuẩn an toàn, vô khuẩn</h3>
+              <p class="feature-card__desc">Dụng cụ và phòng dịch vụ luôn được khử khuẩn nghiêm ngặt trước và sau mỗi lượt khách.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            </div>
+            <div>
+              <h3 class="feature-card__title">Đội ngũ chuyên viên giàu kinh nghiệm</h3>
+              <p class="feature-card__desc">Tư vấn trung thực, đúng nhu cầu thực tế, thao tác nhẹ nhàng và theo sát hiệu quả sau dịch vụ.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div>
+              <h3 class="feature-card__title">Không gian riêng tư, thư giãn chuẩn 5 sao</h3>
+              <p class="feature-card__desc">Thiết kế ấm cúng, tinh tế, mang lại cảm giác thoải mái tối đa ngay từ phút đầu tiên bước vào.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div>
+              <h3 class="feature-card__title">Chi phí minh bạch, không chèo kéo</h3>
+              <p class="feature-card__desc">Báo giá rõ ràng trước khi thực hiện, cam kết không phát sinh phụ phí ẩn ngoài thỏa thuận.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Đánh giá thực tế</span>
+          <h2 class="section-title">Khách hàng nói gì về <span data-shop>Aura Spa &amp; Clinic</span></h2>
+          <p class="section-desc">
+            Sự hài lòng và tin tưởng quay lại của khách hàng là thước đo giá trị lớn nhất của chúng tôi.
+          </p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div>
+              <div class="review-card__stars" aria-label="Đánh giá 5 trên 5 sao">★★★★★</div>
+              <p class="review-card__quote">
+                “Mình rất ấn tượng với không gian sạch sẽ và thái độ phục vụ nhẹ nhàng tại <span data-shop>Aura Spa &amp; Clinic</span>. Chuyên viên tư vấn đúng tình trạng, không hề chèo kéo mua thêm gói.”
+              </p>
+            </div>
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">MN</div>
+              <div>
+                <div class="review-card__name">Chị Minh Ngọc</div>
+                <div class="review-card__service">Khách hàng thân thiết • Đã xác thực</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-card__stars" aria-label="Đánh giá 5 trên 5 sao">★★★★★</div>
+              <p class="review-card__quote">
+                “Đặt lịch online cực nhanh, đến nơi là được đón tiếp ngay không phải chờ đợi. Làm xong thấy hiệu quả rõ rệt, giá cả niêm yết rõ ràng nên rất yên tâm giới thiệu cho bạn bè.”
+              </p>
+            </div>
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">TH</div>
+              <div>
+                <div class="review-card__name">Chị Thu Hà</div>
+                <div class="review-card__service">Đặt lịch qua Website • Đã xác thực</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-card__stars" aria-label="Đánh giá 5 trên 5 sao">★★★★★</div>
+              <p class="review-card__quote">
+                “Kỹ thuật viên tay nghề rất chắc và tận tâm, hỏi thăm kỹ sau khi làm. Vị trí ngay trung tâm dễ tìm, chắc chắn sẽ quay lại <span data-shop>Aura Spa &amp; Clinic</span> định kỳ.”
+              </p>
+            </div>
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">QA</div>
+              <div>
+                <div class="review-card__name">Anh Quốc Anh</div>
+                <div class="review-card__service">Khách hàng mới • Đã xác thực</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Booking Section -->
+    <section id="booking" class="section section--sand">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Đặt lịch hẹn</span>
+          <h2 class="section-title">Giữ chỗ nhanh trong 30 giây</h2>
+          <p class="section-desc">
+            Điền thông tin bên dưới để nhận xác nhận lịch hẹn ngay và kết nối trực tiếp qua Zalo với cơ sở.
+          </p>
+        </div>
+
+        <div class="booking-grid">
+          <div class="booking-info">
+            <h3 class="booking-info__title">Thông tin liên hệ</h3>
+            <p class="booking-info__desc">
+              Đội ngũ tư vấn luôn sẵn sàng hỗ trợ giải đáp mọi thắc mắc về dịch vụ và lịch trống trong ngày.
+            </p>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="contact-item__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <span class="contact-item__label">Hotline / Zalo</span>
+                  <a href="tel:0901234567" class="contact-item__value" data-tel-link>
+                    <span data-phone>0901234567</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <span class="contact-item__label">Địa chỉ</span>
+                  <a href="https://www.google.com/maps/search/?api=1&query=123+Nguy%E1%BB%85n+Hu%E1%BB%87" target="_blank" rel="noopener noreferrer" class="contact-item__value" data-maps-link>
+                    <span data-addr>123 Nguyễn Huệ, Quận 1, TP.HCM</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <span class="contact-item__label">Giờ phục vụ</span>
+                  <span class="contact-item__value">08:30 – 20:30 (Thứ 2 – Chủ nhật)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="booking-info__promo">
+              🎁 <strong>Quà tặng đặt lịch trước:</strong> Ưu tiên phục vụ ngay không cần chờ &amp; miễn phí tư vấn chuyên sâu 1:1.
+            </div>
+          </div>
+
+          <div class="booking-card">
+            <form id="booking-form" class="form-grid" novalidate>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="customer-name">Họ và tên *</label>
+                  <input id="customer-name" name="name" type="text" class="form-control" placeholder="VD: Nguyễn Minh Anh" required autocomplete="name" />
+                  <span id="error-name" class="form-error">Vui lòng nhập họ và tên của bạn.</span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="customer-phone">Số điện thoại *</label>
+                  <input id="customer-phone" name="phone" type="tel" class="form-control" placeholder="VD: 0901 234 567" required autocomplete="tel" />
+                  <span id="error-phone" class="form-error">Vui lòng nhập số điện thoại hợp lệ (9–11 số).</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="customer-service">Dịch vụ quan tâm *</label>
+                <select id="customer-service" name="service" class="form-control" required></select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="booking-date">Ngày hẹn</label>
+                  <input id="booking-date" name="date" type="date" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="booking-time">Khung giờ mong muốn</label>
+                  <select id="booking-time" name="time" class="form-control">
+                    <option value="09:00 - 10:30">Sáng (09:00 – 10:30)</option>
+                    <option value="10:30 - 12:00">Trưa (10:30 – 12:00)</option>
+                    <option value="13:30 - 15:30" selected>Đầu chiều (13:30 – 15:30)</option>
+                    <option value="15:30 - 17:30">Cuối chiều (15:30 – 17:30)</option>
+                    <option value="17:30 - 20:00">Tối (17:30 – 20:00)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="customer-note">Ghi chú thêm (không bắt buộc)</label>
+                <textarea id="customer-note" name="note" rows="3" class="form-control" placeholder="VD: Da nhạy cảm, muốn tư vấn thêm về liệu trình..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--lg btn--full">
+                Xác nhận đặt lịch hẹn
+              </button>
+            </form>
+
+            <div id="booking-confirmation" class="booking-confirmation" aria-live="polite">
+              <div class="booking-confirmation__icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3 class="booking-confirmation__title">Đã ghi nhận thông tin đặt lịch!</h3>
+              <p class="booking-confirmation__desc">
+                Vui lòng bấm nút bên dưới để gửi ngay lịch hẹn qua Zalo cho <strong data-shop>Aura Spa &amp; Clinic</strong> xác nhận nhanh nhất.
+              </p>
+
+              <div class="booking-summary">
+                <div class="booking-summary__row">
+                  <span class="booking-summary__key">Khách hàng:</span>
+                  <span class="booking-summary__val" id="sum-name"></span>
+                </div>
+                <div class="booking-summary__row">
+                  <span class="booking-summary__key">Số điện thoại:</span>
+                  <span class="booking-summary__val" id="sum-phone"></span>
+                </div>
+                <div class="booking-summary__row">
+                  <span class="booking-summary__key">Dịch vụ:</span>
+                  <span class="booking-summary__val" id="sum-service"></span>
+                </div>
+                <div class="booking-summary__row">
+                  <span class="booking-summary__key">Thời gian:</span>
+                  <span class="booking-summary__val" id="sum-time"></span>
+                </div>
+                <div class="booking-summary__row" id="sum-note-row">
+                  <span class="booking-summary__key">Ghi chú:</span>
+                  <span class="booking-summary__val" id="sum-note"></span>
+                </div>
+              </div>
+
+              <div class="booking-confirmation__actions">
+                <a id="confirm-zalo-btn" href="https://zalo.me/0901234567" target="_blank" rel="noopener noreferrer" class="btn btn--zalo btn--lg btn--full">
+                  Gửi lịch hẹn trực tiếp qua Zalo
+                </a>
+                <button id="copy-booking-btn" type="button" class="btn btn--outline btn--full">
+                  Sao chép nội dung đặt lịch
+                </button>
+                <div id="copy-feedback" class="copy-feedback" aria-live="polite"></div>
+                <button id="reset-booking-btn" type="button" class="btn btn--outline btn--sm">
+                  Đặt thêm lịch khác
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer__brand-name" data-shop>Aura Spa &amp; Clinic</div>
+          <div class="footer__cat" data-cat>Spa &amp; Chăm sóc sắc đẹp</div>
+          <p class="footer__desc">
+            Đồng hành cùng vẻ đẹp tự nhiên và sự thư thái của bạn bằng dịch vụ tận tâm, an toàn và minh bạch.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Liên hệ &amp; Địa chỉ</h4>
+          <ul class="footer__list">
+            <li>
+              <a class="footer__link" href="tel:0901234567" data-tel-link>
+                Hotline: <span data-phone>0901234567</span>
+              </a>
+            </li>
+            <li>
+              <a class="footer__link" href="https://zalo.me/0901234567" target="_blank" rel="noopener noreferrer" data-zalo-link>
+                Zalo tư vấn: <span data-phone>0901234567</span>
+              </a>
+            </li>
+            <li>
+              <a class="footer__link" href="https://www.google.com/maps/search/?api=1&query=123+Nguy%E1%BB%85n+Hu%E1%BB%87" target="_blank" rel="noopener noreferrer" data-maps-link>
+                Địa chỉ: <span data-addr>123 Nguyễn Huệ, Quận 1, TP.HCM</span> (Xem bản đồ →)
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Điều hướng nhanh</h4>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#services">Dịch vụ &amp; Bảng giá</a></li>
+            <li><a class="footer__link" href="#why-us">Cam kết chất lượng</a></li>
+            <li><a class="footer__link" href="#reviews">Đánh giá khách hàng</a></li>
+            <li><a class="footer__link" href="#booking">Đặt lịch hẹn ngay</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <div>© <span id="current-year">2026</span> <span data-shop>Aura Spa &amp; Clinic</span>. Bảo lưu mọi quyền.</div>
+        <div>Giờ mở cửa: 08:30 – 20:30 hằng ngày</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Zalo & Call Buttons -->
+  <div class="fab-group" aria-label="Liên hệ nhanh">
+    <a href="https://zalo.me/0901234567" target="_blank" rel="noopener noreferrer" class="fab fab--zalo" data-zalo-link aria-label="Nhắn tin qua Zalo" title="Nhắn tin Zalo">
+      Zalo
+    </a>
+    <a href="tel:0901234567" class="fab fab--call" data-tel-link aria-label="Gọi điện trực tiếp" title="Gọi hotline">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var DEFAULTS = {
+        shop: 'Aura Spa & Clinic',
+        phone: '0901234567',
+        addr: '123 Nguyễn Huệ, Quận 1, TP.HCM',
+        cat: 'Spa & Chăm sóc sắc đẹp'
+      };
+
+      function getCleanParam(params, key, fallback) {
+        var raw = params.get(key);
+        if (!raw) return fallback;
+        var trimmed = raw.trim();
+        return trimmed.length > 0 ? trimmed.slice(0, 140) : fallback;
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var shopName = getCleanParam(params, 'shop', DEFAULTS.shop);
+      var phoneDisplay = getCleanParam(params, 'phone', DEFAULTS.phone);
+      var addressText = getCleanParam(params, 'addr', DEFAULTS.addr);
+      var categoryText = getCleanParam(params, 'cat', DEFAULTS.cat);
+
+      var phoneDigits = phoneDisplay.replace(/\D/g, '');
+      if (phoneDigits.length < 8) {
+        phoneDigits = DEFAULTS.phone;
+      }
+
+      var zaloUrl = 'https://zalo.me/' + encodeURIComponent(phoneDigits);
+      var telUrl = 'tel:' + phoneDigits;
+      var mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addressText);
+
+      // Update document title safely
+      document.title = shopName + ' — ' + categoryText;
+
+      // Populate text nodes safely via textContent (XSS-safe)
+      function setTextAll(selector, value) {
+        var nodes = document.querySelectorAll(selector);
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].textContent = value;
+        }
+      }
+
+      setTextAll('[data-shop]', shopName);
+      setTextAll('[data-phone]', phoneDisplay);
+      setTextAll('[data-addr]', addressText);
+      setTextAll('[data-cat]', categoryText);
+
+      var monogramEl = document.getElementById('brand-monogram');
+      if (monogramEl) {
+        monogramEl.textContent = shopName.charAt(0).toUpperCase();
+      }
+
+      var yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      function setHrefAll(selector, url) {
+        var links = document.querySelectorAll(selector);
+        for (var i = 0; i < links.length; i++) {
+          links[i].setAttribute('href', url);
+        }
+      }
+
+      setHrefAll('[data-zalo-link]', zaloUrl);
+      setHrefAll('[data-tel-link]', telUrl);
+      setHrefAll('[data-maps-link]', mapsUrl);
+
+      // Preview banner toggle
+      var banner = document.getElementById('preview-banner');
+      var hideBannerBtn = document.getElementById('hide-banner-btn');
+      if (banner && hideBannerBtn) {
+        hideBannerBtn.addEventListener('click', function () {
+          banner.classList.add('is-hidden');
+        });
+      }
+
+      // Smart adaptable service catalog based on ?cat=
+      function getServicesByCategory(cat) {
+        var lower = cat.toLowerCase();
+
+        if (lower.indexOf('nha khoa') !== -1 || lower.indexOf('răng') !== -1 || lower.indexOf('dental') !== -1) {
+          return [
+            { tag: 'Phổ biến', duration: '30 phút', title: 'Cạo vôi răng & Đánh bóng siêu âm', desc: 'Làm sạch mảng bám êm ái, không ê buốt, giúp hơi thở thơm mát và nướu khỏe mạnh.', price: '250.000đ', featured: true },
+            { tag: 'Thẩm mỹ', duration: '60 phút', title: 'Tẩy trắng răng công nghệ Laser', desc: 'Bật 2–4 tông màu răng an toàn, bảo vệ men răng với thuốc tẩy chính hãng.', price: '1.490.000đ', featured: false },
+            { tag: 'Phục hình', duration: '45 phút', title: 'Trám răng thẩm mỹ Composite', desc: 'Khôi phục hình dáng răng tự nhiên, trùng màu răng thật, bền chắc khi ăn nhai.', price: '350.000đ', featured: false },
+            { tag: 'Cao cấp', duration: '2 buổi', title: 'Bọc răng sứ thẩm mỹ cao cấp', desc: 'Thiết kế nụ cười hài hòa khuôn mặt, bảo hành chính hãng dài hạn.', price: '3.500.000đ', featured: false },
+            { tag: 'Chỉnh nha', duration: 'Tư vấn 1:1', title: 'Niềng răng thẩm mỹ / Trong suốt', desc: 'Lập phác đồ 3D chi tiết cùng bác sĩ chuyên khoa, hỗ trợ trả góp 0%.', price: 'Từ 18.000.000đ', featured: false },
+            { tag: 'Kiểm tra', duration: '20 phút', title: 'Khám tổng quát & Chụp phim tư vấn', desc: 'Kiểm tra toàn diện sức khỏe răng miệng và lên kế hoạch chăm sóc cá nhân hóa.', price: 'Miễn phí', featured: false }
+          ];
+        }
+
+        if (lower.indexOf('tóc') !== -1 || lower.indexOf('salon') !== -1 || lower.indexOf('hair') !== -1) {
+          return [
+            { tag: 'Phổ biến', duration: '45 phút', title: 'Cắt thiết kế & Gội dưỡng sinh', desc: 'Tạo kiểu phù hợp dáng mặt kết hợp massage thư giãn da đầu nhẹ nhàng.', price: '250.000đ', featured: true },
+            { tag: 'Tạo kiểu', duration: '120 phút', title: 'Uốn sóng lơi / Uốn layer Hàn Quốc', desc: 'Thuốc uốn cao cấp giữ nếp mềm mượt, tự nhiên và dễ chăm sóc tại nhà.', price: '790.000đ', featured: false },
+            { tag: 'Nhuộm màu', duration: '90 phút', title: 'Nhuộm thời trang phủ bóng Collagen', desc: 'Bảng màu thời thượng tôn da, hạn chế khô xơ và giữ màu bền đẹp.', price: '690.000đ', featured: false },
+            { tag: 'Phục hồi', duration: '60 phút', title: 'Phục hồi Keratin chuyên sâu', desc: 'Tái tạo cấu trúc sợi tóc hư tổn, giúp mái tóc bóng khỏe tức thì.', price: '550.000đ', featured: false },
+            { tag: 'Thư giãn', duration: '50 phút', title: 'Gội đầu thảo dược & Massage cổ vai gáy', desc: 'Thanh lọc da đầu bằng thảo mộc tự nhiên, giảm căng thẳng mệt mỏi.', price: '199.000đ', featured: false },
+            { tag: 'Combo', duration: '150 phút', title: 'Combo Cắt + Uốn/Nhuộm + Phục hồi', desc: 'Trọn gói làm mới diện mạo tiết kiệm đến 25% chi phí.', price: '1.290.000đ', featured: false }
+          ];
+        }
+
+        if (lower.indexOf('nail') !== -1 || lower.indexOf('mi') !== -1 || lower.indexOf('móng') !== -1) {
+          return [
+            { tag: 'Phổ biến', duration: '60 phút', title: 'Chăm sóc móng & Sơn gel Hàn Quốc', desc: 'Nhặt da sạch sẽ, tạo phom tinh tế với bảng màu gel thời thượng bền 3–4 tuần.', price: '220.000đ', featured: true },
+            { tag: 'Thiết kế', duration: '90 phút', title: 'Nail thiết kế đính đá / Vẽ nghệ thuật', desc: 'Thiết kế mẫu riêng theo phong cách thanh lịch, sang trọng hoặc dự tiệc.', price: '390.000đ', featured: false },
+            { tag: 'Nối mi', duration: '75 phút', title: 'Nối mi Classic / Katun tự nhiên', desc: 'Sợi mi lụa siêu nhẹ, không cay mắt, tôn lên ánh nhìn cuốn hút.', price: '350.000đ', featured: false },
+            { tag: 'Uốn mi', duration: '45 phút', title: 'Uốn mi Collagen phủ đen dưỡng chất', desc: 'Cong vút tự nhiên, giữ nếp 6–8 tuần kết hợp dưỡng mi chắc khỏe.', price: '250.000đ', featured: false },
+            { tag: 'Thư giãn', duration: '45 phút', title: 'Chà gót hồng & Ngâm chân thảo dược', desc: 'Loại bỏ da chai sần, dưỡng ẩm mềm mịn đôi bàn chân.', price: '240.000đ', featured: false },
+            { tag: 'Combo', duration: '120 phút', title: 'Combo Nail tay chân + Dưỡng da tay', desc: 'Trọn gói làm đẹp toàn diện cho các dịp lễ, sự kiện và du lịch.', price: '450.000đ', featured: false }
+          ];
+        }
+
+        // Default: Spa / Thẩm mỹ / Chăm sóc sắc đẹp
+        return [
+          { tag: 'Phổ biến nhất', duration: '75 phút', title: 'Chăm sóc da mặt chuyên sâu chuẩn y khoa', desc: 'Làm sạch sâu, cấp ẩm điện di tinh chất giúp da căng bóng, mịn màng ngay sau buổi đầu.', price: '490.000đ', featured: true },
+          { tag: 'Trị liệu', duration: '60 phút', title: 'Lấy nhân mụn chuẩn y khoa & Ánh sáng sinh học', desc: 'Quy trình vô khuẩn nhẹ nhàng, giảm sưng đỏ, ngăn thâm và phục hồi hàng rào bảo vệ da.', price: '390.000đ', featured: false },
+          { tag: 'Thư giãn', duration: '70 phút', title: 'Massage Body đá nóng & Tinh dầu thiên nhiên', desc: 'Giải tỏa căng cơ cổ vai gáy, lưu thông khí huyết và tái tạo năng lượng cơ thể.', price: '450.000đ', featured: false },
+          { tag: 'Dưỡng sinh', duration: '60 phút', title: 'Gội đầu dưỡng sinh thảo dược cao cấp', desc: 'Kết hợp bấm huyệt đầu, cổ vai gáy và thảo mộc giúp ngủ ngon, giảm stress hiệu quả.', price: '290.000đ', featured: false },
+          { tag: 'Công nghệ cao', duration: '60 phút', title: 'Trẻ hóa & Nâng cơ da đa tầng', desc: 'Cải thiện độ đàn hồi, làm mờ nếp nhăn li ti và giúp gương mặt thon gọn tự nhiên.', price: '1.290.000đ', featured: false },
+          { tag: 'Trọn gói', duration: '110 phút', title: 'Combo Thư giãn Toàn diện (Da mặt + Body)', desc: 'Trải nghiệm nâng niu cơ thể từ đầu đến chân với mức giá ưu đãi đặc biệt.', price: '790.000đ', featured: false }
+        ];
+      }
+
+      var activeServices = getServicesByCategory(categoryText);
+      var servicesGrid = document.getElementById('services-grid');
+      var serviceSelect = document.getElementById('customer-service');
+
+      function renderServices() {
+        if (!servicesGrid || !serviceSelect) return;
+
+        for (var i = 0; i < activeServices.length; i++) {
+          var svc = activeServices[i];
+
+          // Build service card with DOM APIs (zero innerHTML)
+          var card = document.createElement('article');
+          card.className = 'service-card' + (svc.featured ? ' service-card--featured' : '');
+
+          var bodyDiv = document.createElement('div');
+
+          var topDiv = document.createElement('div');
+          topDiv.className = 'service-card__top';
+
+          var tagSpan = document.createElement('span');
+          tagSpan.className = 'service-card__tag';
+          tagSpan.textContent = svc.tag;
+
+          var durSpan = document.createElement('span');
+          durSpan.className = 'service-card__duration';
+          durSpan.textContent = svc.duration;
+
+          topDiv.appendChild(tagSpan);
+          topDiv.appendChild(durSpan);
+
+          var titleEl = document.createElement('h3');
+          titleEl.className = 'service-card__title';
+          titleEl.textContent = svc.title;
+
+          var descEl = document.createElement('p');
+          descEl.className = 'service-card__desc';
+          descEl.textContent = svc.desc;
+
+          bodyDiv.appendChild(topDiv);
+          bodyDiv.appendChild(titleEl);
+          bodyDiv.appendChild(descEl);
+
+          var footerDiv = document.createElement('div');
+          footerDiv.className = 'service-card__footer';
+
+          var priceBox = document.createElement('div');
+          var priceLabel = document.createElement('span');
+          priceLabel.className = 'service-card__price-label';
+          priceLabel.textContent = 'Chi phí niêm yết';
+
+          var priceVal = document.createElement('div');
+          priceVal.className = 'service-card__price';
+          priceVal.textContent = svc.price;
+
+          priceBox.appendChild(priceLabel);
+          priceBox.appendChild(priceVal);
+
+          var chooseBtn = document.createElement('button');
+          chooseBtn.type = 'button';
+          chooseBtn.className = 'btn ' + (svc.featured ? 'btn--primary' : 'btn--outline') + ' btn--sm';
+          chooseBtn.textContent = 'Đặt dịch vụ';
+          chooseBtn.setAttribute('data-service-title', svc.title + ' (' + svc.price + ')');
+          chooseBtn.addEventListener('click', handleSelectService);
+
+          footerDiv.appendChild(priceBox);
+          footerDiv.appendChild(chooseBtn);
+
+          card.appendChild(bodyDiv);
+          card.appendChild(footerDiv);
+          servicesGrid.appendChild(card);
+
+          // Add option to select
+          var option = document.createElement('option');
+          option.value = svc.title + ' (' + svc.price + ')';
+          option.textContent = svc.title + ' — ' + svc.price;
+          serviceSelect.appendChild(option);
+        }
+
+        var consultOption = document.createElement('option');
+        consultOption.value = 'Tư vấn liệu trình phù hợp trực tiếp';
+        consultOption.textContent = 'Tư vấn liệu trình phù hợp trực tiếp';
+        serviceSelect.appendChild(consultOption);
+      }
+
+      function handleSelectService(event) {
+        var selectedVal = event.currentTarget.getAttribute('data-service-title');
+        if (serviceSelect && selectedVal) {
+          serviceSelect.value = selectedVal;
+        }
+        var bookingSection = document.getElementById('booking');
+        if (bookingSection) {
+          bookingSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        var nameInput = document.getElementById('customer-name');
+        if (nameInput) {
+          setTimeout(function () {
+            nameInput.focus();
+          }, 450);
+        }
+      }
+
+      renderServices();
+
+      // Default date input to today
+      var dateInput = document.getElementById('booking-date');
+      if (dateInput) {
+        var today = new Date();
+        var yyyy = today.getFullYear();
+        var mm = String(today.getMonth() + 1).padStart(2, '0');
+        var dd = String(today.getDate()).padStart(2, '0');
+        var todayStr = yyyy + '-' + mm + '-' + dd;
+        dateInput.value = todayStr;
+        dateInput.min = todayStr;
+      }
+
+      // Booking form submission
+      var bookingForm = document.getElementById('booking-form');
+      var confirmationBox = document.getElementById('booking-confirmation');
+      var confirmZaloBtn = document.getElementById('confirm-zalo-btn');
+      var copyBookingBtn = document.getElementById('copy-booking-btn');
+      var copyFeedback = document.getElementById('copy-feedback');
+      var resetBookingBtn = document.getElementById('reset-booking-btn');
+      var lastBookingText = '';
+
+      if (confirmZaloBtn) {
+        confirmZaloBtn.setAttribute('href', zaloUrl);
+      }
+
+      function formatDateVN(isoDate) {
+        if (!isoDate || isoDate.indexOf('-') === -1) return 'Linh hoạt';
+        var parts = isoDate.split('-');
+        if (parts.length !== 3) return isoDate;
+        return parts[2] + '/' + parts[1] + '/' + parts[0];
+      }
+
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          var nameInput = document.getElementById('customer-name');
+          var phoneInput = document.getElementById('customer-phone');
+          var timeInput = document.getElementById('booking-time');
+          var noteInput = document.getElementById('customer-note');
+          var errName = document.getElementById('error-name');
+          var errPhone = document.getElementById('error-phone');
+
+          var nameVal = nameInput ? nameInput.value.trim() : '';
+          var phoneVal = phoneInput ? phoneInput.value.trim() : '';
+          var phoneOnlyDigits = phoneVal.replace(/\D/g, '');
+          var serviceVal = serviceSelect ? serviceSelect.value : '';
+          var dateVal = dateInput ? formatDateVN(dateInput.value) : 'Linh hoạt';
+          var timeVal = timeInput ? timeInput.value : '';
+          var noteVal = noteInput ? noteInput.value.trim() : '';
+
+          var valid = true;
+
+          if (nameVal.length < 2) {
+            if (errName) errName.classList.add('is-visible');
+            valid = false;
+          } else if (errName) {
+            errName.classList.remove('is-visible');
+          }
+
+          if (phoneOnlyDigits.length < 9 || phoneOnlyDigits.length > 11) {
+            if (errPhone) errPhone.classList.add('is-visible');
+            valid = false;
+          } else if (errPhone) {
+            errPhone.classList.remove('is-visible');
+          }
+
+          if (!valid) return;
+
+          document.getElementById('sum-name').textContent = nameVal;
+          document.getElementById('sum-phone').textContent = phoneVal;
+          document.getElementById('sum-service').textContent = serviceVal;
+          document.getElementById('sum-time').textContent = dateVal + ' • ' + timeVal;
+
+          var noteRow = document.getElementById('sum-note-row');
+          var sumNote = document.getElementById('sum-note');
+          if (noteVal) {
+            sumNote.textContent = noteVal;
+            noteRow.style.display = 'flex';
+          } else {
+            sumNote.textContent = '';
+            noteRow.style.display = 'none';
+          }
+
+          lastBookingText =
+            'Xin chào ' + shopName + ', mình muốn đặt lịch hẹn:\n' +
+            '- Họ tên: ' + nameVal + '\n' +
+            '- SĐT: ' + phoneVal + '\n' +
+            '- Dịch vụ: ' + serviceVal + '\n' +
+            '- Thời gian: ' + dateVal + ' (' + timeVal + ')' +
+            (noteVal ? '\n- Ghi chú: ' + noteVal : '');
+
+          bookingForm.style.display = 'none';
+          if (confirmationBox) {
+            confirmationBox.classList.add('is-visible');
+          }
+          if (copyFeedback) {
+            copyFeedback.textContent = '';
+          }
+        });
+      }
+
+      if (copyBookingBtn) {
+        copyBookingBtn.addEventListener('click', function () {
+          if (!lastBookingText) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastBookingText).then(function () {
+              if (copyFeedback) {
+                copyFeedback.textContent = '✓ Đã sao chép! Bạn có thể dán trực tiếp vào tin nhắn Zalo.';
+              }
+            }).catch(function () {
+              if (copyFeedback) {
+                copyFeedback.textContent = 'Không thể tự động sao chép, vui lòng bấm nút Zalo để nhắn trực tiếp.';
+              }
+            });
+          } else if (copyFeedback) {
+            copyFeedback.textContent = 'Trình duyệt không hỗ trợ sao chép nhanh, vui lòng bấm nút Zalo.';
+          }
+        });
+      }
+
+      if (resetBookingBtn) {
+        resetBookingBtn.addEventListener('click', function () {
+          if (bookingForm) {
+            bookingForm.reset();
+            if (dateInput && dateInput.min) {
+              dateInput.value = dateInput.min;
+            }
+            bookingForm.style.display = 'grid';
+          }
+          if (confirmationBox) {
+            confirmationBox.classList.remove('is-visible');
+          }
+          if (copyFeedback) {
+            copyFeedback.textContent = '';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
