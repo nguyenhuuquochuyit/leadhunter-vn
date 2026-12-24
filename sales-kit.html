@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales & Monetization Kit — LeadHunter VN</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #273449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --yellow: #eab308;
+      --yellow-bg: rgba(234, 179, 8, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --cyan: #06b6d4;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+    .brand p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--surface-2); border-color: #3b4f6e; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+
+    .nav-pills {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(17, 24, 39, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 22px;
+    }
+    .nav-pill {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.15s;
+    }
+    .nav-pill:hover { color: var(--text); background: var(--surface-2); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .personalizer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+    input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    input:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 34px 0 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .badge-blue { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
+    .badge-green { background: var(--green-bg); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .badge-yellow { background: var(--yellow-bg); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.35); }
+
+    /* Posts Grid */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .script-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .script-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .script-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .script-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .script-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px;
+      font-size: 13px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      flex: 1;
+      line-height: 1.55;
+    }
+    .script-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .tip-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.1), var(--surface) 45%);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.14);
+    }
+    .price-tag-top {
+      position: absolute;
+      top: -11px;
+      right: 18px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .price-name { font-size: 16px; font-weight: 700; margin: 0 0 6px; }
+    .price-desc { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; min-height: 38px; }
+    .price-amount {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .price-amount span { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .price-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+      flex: 1;
+    }
+    .price-features li {
+      font-size: 13px;
+      color: #cbd5e1;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(39, 52, 73, 0.7);
+      display: flex;
+      gap: 8px;
+    }
+    .price-features li:last-child { border-bottom: none; }
+
+    /* Objections Grid */
+    .objections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .obj-quote {
+      background: var(--red-bg);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    /* 7-Day Roadmap */
+    .progress-bar-wrap {
+      background: var(--surface-2);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      transition: border-color 0.2s;
+    }
+    .day-card.day-complete {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.06), var(--surface));
+    }
+    .day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .day-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: #e2e8f0;
+      cursor: pointer;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .task-item:hover { background: rgba(30, 41, 59, 0.65); }
+    .task-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .task-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #16a34a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 640px) {
+      .posts-grid, .objections-grid, .roadmap-grid { grid-template-columns: 1fr; }
+      .nav-pills { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">LH</div>
+        <div>
+          <h1>Sales &amp; Monetization Kit — LeadHunter VN</h1>
+          <p>Bộ mẫu bài đăng, bảng giá 3 gói, xử lý từ chối &amp; lộ trình 7 ngày chốt 3–5 triệu đầu tiên</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline">← Quay lại LeadHunter VN</a>
+      </div>
+    </header>
+
+    <nav class="nav-pills" aria-label="Điều hướng nhanh">
+      <a class="nav-pill" href="#fb-posts">📣 5 Bài đăng Facebook Group</a>
+      <a class="nav-pill" href="#pricing">💰 Bảng giá 3 gói dịch vụ</a>
+      <a class="nav-pill" href="#objections">🛡️ 6 Kịch bản xử lý từ chối</a>
+      <a class="nav-pill" href="#roadmap">🚀 Lộ trình hành động 7 ngày</a>
+    </nav>
+
+    <!-- Quick Personalizer -->
+    <section class="card" style="padding: 16px 20px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <div>
+          <strong style="font-size:14px;">⚡ Điền nhanh thông tin của bạn</strong>
+          <span style="font-size:12px;color:var(--muted);margin-left:6px;">(Tự động điền sẵn vào tất cả mẫu bài đăng &amp; kịch bản bên dưới để bấm Copy là dùng ngay)</span>
+        </div>
+        <span class="badge badge-green">Lưu tự động trên trình duyệt</span>
+      </div>
+      <div class="personalizer-grid">
+        <div>
+          <label for="cfgPhone">Số điện thoại / Zalo của bạn</label>
+          <input id="cfgPhone" type="text" placeholder="VD: 0901.234.567" />
+        </div>
+        <div>
+          <label for="cfgDemo">Link trang Demo mẫu của bạn</label>
+          <input id="cfgDemo" type="text" placeholder="VD: https://nguyenhuuquochuyit.github.io/leadhunter-vn/demo-spa.html" />
+        </div>
+        <div>
+          <label for="cfgShop">Tên Shop khách đang nhắn (tùy chọn)</label>
+          <input id="cfgShop" type="text" placeholder="VD: Aura Spa" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 5 FACEBOOK GROUP POSTS -->
+    <div id="fb-posts" class="section-head">
+      <div>
+        <h2>📣 5 Bài Đăng Facebook Group Mẫu</h2>
+        <p class="section-sub">2 bài bán tệp Data Lead sạch (200k–500k) &amp; 3 bài nhận làm Landing Page/Website đặt lịch (Spa, Nha khoa, Quán ăn). Bấm Copy là đăng ngay!</p>
+      </div>
+      <span class="badge badge-blue">Khung giờ vàng: 8h30 • 14h00 • 20h30</span>
+    </div>
+
+    <div class="posts-grid" id="postsContainer"></div>
+
+    <!-- SECTION 2: 3 PRICING PACKAGES -->
+    <div id="pricing" class="section-head">
+      <div>
+        <h2>💰 Bảng Giá 3 Gói Dịch Vụ Gợi Ý</h2>
+        <p class="section-sub">Thiết kế theo tâm lý neo giá: Khách dễ chọn Gói Tiêu chuẩn (2.9tr) hoặc chốt nhanh Gói Cơ bản (1.5tr).</p>
+      </div>
+      <span class="badge badge-green">Cọc 50% triển khai • 50% khi bàn giao</span>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3 class="price-name">🥉 Gói Cơ Bản</h3>
+        <p class="price-desc">Dành cho tiệm mới mở, chủ shop nhỏ muốn có trang giới thiệu + đặt lịch nhanh gọn.</p>
+        <div class="price-amount">1.500.000đ <span>/ trọn gói</span></div>
+        <ul class="price-features">
+          <li>✅ Landing Page 1 trang tối ưu chuẩn điện thoại</li>
+          <li>✅ Đủ mục: Dịch vụ, Bảng giá, Đánh giá, Bản đồ</li>
+          <li>✅ Nút Gọi + Zalo nổi + Form đặt lịch gửi Zalo</li>
+          <li>✅ Hỗ trợ hosting miễn phí (0đ phí duy trì)</li>
+          <li>✅ Bàn giao thần tốc trong 24 – 48 giờ</li>
+          <li>✅ Chỉnh sửa nội dung miễn phí 7 ngày</li>
+        </ul>
+      </div>
+
+      <div class="price-card featured">
+        <span class="price-tag-top">⭐ ĐỀ XUẤT • CHỐT NHIỀU NHẤT</span>
+        <h3 class="price-name">🥈 Gói Tiêu Chuẩn</h3>
+        <p class="price-desc">Dành cho Spa, Nha khoa, Quán ăn muốn xây thương hiệu chuyên nghiệp &amp; có tên miền riêng.</p>
+        <div class="price-amount">2.900.000đ <span>/ trọn gói</span></div>
+        <ul class="price-features">
+          <li>✅ Website đa mục chuẩn thương hiệu + bộ màu riêng</li>
+          <li>✅ <strong>Tặng tên miền riêng (.com) &amp; Hosting năm đầu</strong></li>
+          <li>✅ Form đặt lịch thông minh đổ thẳng về Zalo/Email</li>
+          <li>✅ Chuẩn SEO cơ bản + gắn đồng bộ lên Google Maps</li>
+          <li>✅ Bàn giao hoàn chỉnh trong 3 – 4 ngày</li>
+          <li>✅ Chỉnh sửa miễn phí 30 ngày • Bảo hành 3 tháng</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <h3 class="price-name">🥇 Gói VIP + Bot / SEO</h3>
+        <p class="price-desc">Dành cho cơ sở muốn hút khách tự nhiên từ Google Maps &amp; tự động hóa tư vấn 24/7.</p>
+        <div class="price-amount">4.900.000đ <span>/ trọn gói</span></div>
+        <ul class="price-features">
+          <li>✅ Toàn bộ quyền lợi của Gói Tiêu Chuẩn</li>
+          <li>✅ <strong>Cài Chatbot / Kịch bản Auto-reply</strong> chốt lịch 24/7</li>
+          <li>✅ <strong>Tối ưu SEO Local &amp; Google Business Profile</strong></li>
+          <li>✅ Tặng bộ 3 banner quảng cáo chuyên nghiệp</li>
+          <li>✅ Bàn giao hoàn chỉnh trong 5 – 7 ngày</li>
+          <li>✅ Bảo hành 6 tháng • Hỗ trợ cập nhật bảng giá định kỳ</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="script-card" style="margin-bottom: 24px;">
+      <div class="script-head">
+        <div>
+          <h3 class="script-title">💬 Tin nhắn gửi báo giá 3 gói qua Zalo (Khi khách hỏi "Giá sao em?")</h3>
+          <div class="script-meta">Ngắn gọn, dễ đọc trên điện thoại, kết thúc bằng câu hỏi chốt lựa chọn giữa 2 gói.</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm copy-btn" data-copy-target="pricingScript">📋 Copy</button>
+      </div>
+      <div class="script-box" id="pricingScript"></div>
+    </div>
+
+    <!-- SECTION 3: 6 OBJECTION HANDLING SCRIPTS -->
+    <div id="objections" class="section-head">
+      <div>
+        <h2>🛡️ 6 Kịch Bản Xử Lý Từ Chối Phổ Biến</h2>
+        <p class="section-sub">Công thức 3 bước: Đồng cảm → Chuyển góc nhìn giá trị → Chốt bước nhỏ. Copy gửi thẳng Zalo cho khách.</p>
+      </div>
+      <span class="badge badge-yellow">Không cãi khách • Luôn giữ sự lịch sự</span>
+    </div>
+
+    <div class="objections-grid" id="objectionsContainer"></div>
+
+    <!-- SECTION 4: 7-DAY ACTION ROADMAP -->
+    <div id="roadmap" class="section-head">
+      <div>
+        <h2>🚀 Lộ Trình Hành Động 7 Ngày (Chốt 1–2 Khách • Thu 3–5 Triệu)</h2>
+        <p class="section-sub">Mỗi ngày chỉ làm đúng 3 việc cụ thể (60–90 phút/ngày). Tick vào từng ô để theo dõi tiến độ ngay trên trình duyệt!</p>
+      </div>
+      <button type="button" id="resetRoadmapBtn" class="btn btn-outline btn-sm">↺ Đặt lại tiến độ</button>
+    </div>
+
+    <div class="card" style="padding: 16px 20px; margin-bottom: 16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+        <strong>Tiến độ chiến dịch 7 ngày của bạn</strong>
+        <span id="progressText" style="color:var(--green);font-weight:700;">0 / 21 việc (0%)</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="roadmap-grid" id="roadmapContainer"></div>
+
+    <div style="margin-top: 32px; text-align: center;">
+      <a href="index.html" class="btn btn-primary">← Quay lại LeadHunter VN để quét Lead ngay</a>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">✅ Đã copy nội dung vào clipboard!</div>
+
+  <script>
+    const FB_POSTS = [
+      {
+        id: "post-1",
+        tag: "Bán Data Lead • 200k–350k",
+        badgeClass: "badge-green",
+        title: "Bài 1: Bán tệp Data chủ Spa / Nha khoa / Quán ăn theo quận",
+        target: "Đăng vào: Hội Sales B2B, Hội Freelancer Marketing, Hội Chạy Ads",
+        tip: "Kèm ảnh file Excel đã làm mờ 3 số cuối SĐT để tăng độ tin cậy.",
+        template: `[CHIA SẺ & GOM TỆP] Anh em Sales / Freelancer nào đang cần tệp Data chủ Spa, Nha khoa, Quán ăn tại HCM / Hà Nội / Đà Nẵng không? 👇
+
+Mình vừa lọc sạch bộ Data doanh nghiệp địa phương (quét trực tiếp theo từng quận), bao gồm đầy đủ:
+✅ Tên thương hiệu + Địa chỉ chi tiết
+✅ Số điện thoại + Link Zalo mở trực tiếp
+✅ Đánh dấu rõ shop nào CHƯA CÓ WEBSITE (chào làm Web/Landing Page cực dễ dính)
+✅ Xuất sẵn file Excel phân loại rõ ràng, không trùng lặp
+
+🎁 Mình tặng miễn phí 15–20 dòng mẫu để anh em kiểm tra chất lượng trước.
+👉 Thấy chuẩn thì lấy trọn tệp 100–300 shop/quận chỉ 200k – 350k (đỡ mất cả tuần ngồi tìm thủ công).
+
+Anh em cần khu vực + ngành nào comment bên dưới (VD: "Spa Quận 1" hoặc "Nha khoa Cầu Giấy") hoặc nhắn Zalo mình gửi mẫu xem trước nhé!
+📞 Zalo: {{PHONE}}`
+      },
+      {
+        id: "post-2",
+        tag: "Bán Data B2B • 300k–500k",
+        badgeClass: "badge-green",
+        title: "Bài 2: Bán tệp Data 'Shop chưa có Website' cho Agency / Dev",
+        target: "Đăng vào: Cộng đồng Freelancer VN, Hội Web Developer, Hội SEO",
+        tip: "Nhấn mạnh tệp đã lọc sẵn shop có SĐT + chưa có Web để bán giá 300k–500k.",
+        template: `Mấy anh em làm Web / Chạy Ads / SEO Local hay bí khách hàng mới thử cách này chưa? 🔥
+
+Thay vì ngồi chờ khách tự tìm tới hoặc chạy Ads tốn vài triệu chưa chắc ra đơn, mình đang có sẵn tệp Data lọc riêng các doanh nghiệp địa phương ĐANG HOẠT ĐỘNG + CÓ SĐT/ZALO + CHƯA CÓ WEBSITE (Spa, Phòng khám, Gara ô tô, Khách sạn, Nhà hàng...).
+
+Ưu điểm của tệp này:
+📌 Đúng tệp có nhu cầu thật (đã có mặt bằng, có ngân sách, chỉ thiếu kênh online chuyên nghiệp)
+📌 Có sẵn link Google Maps & link Zalo để nhắn thẳng cho chủ/quản lý
+📌 Kèm luôn bộ mẫu tin nhắn chào hàng + kịch bản gửi Demo tỷ lệ rep cao
+
+💰 Chi phí cực mềm cho anh em cày cuốc:
+- Tệp 150 Lead sạch (1 ngành / 1 thành phố): 300k
+- Tệp 350 Lead sạch (chọn tối đa 3 ngành): 500k
+
+Ai muốn xem trước 15 dòng demo (Excel) cứ comment "Quan tâm + Ngành" hoặc inbox Zalo {{PHONE}} mình gửi ngay trong 2 phút nhé!`
+      },
+      {
+        id: "post-3",
+        tag: "Làm Web • Spa / Nail",
+        badgeClass: "badge-blue",
+        title: "Bài 3: Nhận làm Landing Page đặt lịch cho Spa & Thẩm mỹ",
+        target: "Đăng vào: Hội Chủ Spa VN, Hội Kinh doanh Làm đẹp, Hội Chủ tiệm Nail",
+        tip: "Đính kèm ảnh chụp màn hình bản demo-spa.html trên điện thoại.",
+        template: `Các chị chủ Spa / Tiệm Nail / Thẩm mỹ đang muốn khách tự xem bảng giá & đặt lịch gọn gàng hơn mà ngại tốn 10–15 triệu làm web không ạ? 💆‍♀️✨
+
+Em đang nhận thiết kế Landing Page bảng giá + Đặt lịch tự động gửi về Zalo chuyên cho Spa & làm đẹp:
+✅ Giao diện sang trọng, tối ưu cực đẹp trên điện thoại (khách bấm từ Facebook/Zalo/Google Maps vào xem ngay)
+✅ Hiển thị đầy đủ: Dịch vụ nổi bật, Bảng giá rõ ràng, Feedback khách hàng, Bản đồ chỉ đường
+✅ Khách điền form đặt lịch là đổ thẳng tin nhắn về Zalo của Spa — không lo sót khách
+✅ Hoàn thiện nhanh trong 48 giờ, chi phí trọn gói chỉ từ 1.500.000đ (không phát sinh ẩn)
+
+🎁 ĐẶC BIỆT: Em làm trước 1 bản Demo mang đúng tên Spa + địa chỉ + SĐT của chị MIỄN PHÍ. Chị xem ưng mắt, thấy hợp gu rồi mới quyết định làm!
+
+Chị nào muốn xem thử bản Demo cho Spa mình cứ comment Tên Spa hoặc nhắn Zalo em {{PHONE}}, em gửi link xem thử trong ngày ạ 🌸`
+      },
+      {
+        id: "post-4",
+        tag: "Làm Web • Nha khoa",
+        badgeClass: "badge-blue",
+        title: "Bài 4: Nhận làm Website đặt lịch khám cho Nha khoa / Phòng khám",
+        target: "Đăng vào: Hội Chủ Phòng khám Nha khoa, Cộng đồng Quản lý Phòng khám",
+        tip: "Ngành Nha khoa có biên lợi nhuận cao, rất dễ chốt gói 2.9tr – 4.9tr.",
+        template: `Khách tìm "Nha khoa gần đây" trên Google mà phòng khám mình chưa có Website riêng là đang nhường khách cho đối thủ cùng tuyến đường rồi ạ 🦷📍
+
+Em chuyên làm Website gọn nhẹ, chuẩn y khoa + Đặt lịch khám trực tiếp cho Nha khoa & Phòng khám tư nhân:
+✅ Bố cục tin cậy: Giới thiệu bác sĩ, Bảng giá dịch vụ (niềng răng, trồng Implant, tẩy trắng...), Quy trình vô trùng, Đánh giá khách hàng
+✅ Nút gọi Hotline & nhắn Zalo nổi luôn trên màn hình điện thoại — khách cần là bấm ngay
+✅ Tối ưu chuẩn SEO cơ bản & gắn đồng bộ Google Maps giúp tăng uy tín khi khách tra cứu
+✅ Bàn giao nhanh trong 2–3 ngày — Giá trọn gói từ 1.5tr – 2.9tr
+
+🎁 Em xin phép gửi trước link Demo mang tên phòng khám của anh/chị để tham khảo hoàn toàn miễn phí trước khi hợp tác.
+
+Anh/chị quản lý phòng khám quan tâm để lại bình luận hoặc nhắn Zalo {{PHONE}} em gửi mẫu xem ngay nhé!`
+      },
+      {
+        id: "post-5",
+        tag: "Làm Web • Quán ăn / Cafe",
+        badgeClass: "badge-blue",
+        title: "Bài 5: Nhận làm Menu Online QR + Web đặt bàn cho Quán ăn / Cafe",
+        target: "Đăng vào: Hội Chủ Quán Ăn & Nhà Hàng, Cộng đồng Kinh doanh F&B",
+        tip: "Đánh trúng nỗi đau bị App giao đồ ăn cắt 20–25% chiết khấu.",
+        template: `Anh/chị chủ Quán ăn / Cafe có đang bị đau đầu vì:
+❌ Khách hỏi thực đơn suốt ngày trên Zalo/FB, gửi ảnh bị mờ khó xem?
+❌ Bán qua App giao đồ ăn bị cắt chiết khấu 20%–25% ăn hết lãi?
+❌ Khách tìm quán trên Google Maps không thấy menu hay nút đặt bàn?
+
+Em nhận làm Combo Website Giới thiệu + Menu Online quét mã QR + Nút đặt bàn/gọi ship trực tiếp về Zalo cho quán:
+🍜 Khách quét QR tại bàn hoặc bấm link trên Facebook là xem full món + giá sắc nét
+🛵 Đặt bàn / đặt mang về chuyển thẳng về Zalo chủ quán — 0% chiết khấu trung gian
+⚡ Bàn giao thần tốc 48h — Trọn gói chỉ từ 1.500.000đ (dùng lâu dài, tự đổi giá món dễ dàng)
+
+🎁 Anh/chị comment Tên quán hoặc nhắn Zalo {{PHONE}}, em dựng sẵn 1 link Demo mang tên quán anh/chị xem thử miễn phí 100%, ưng mới chốt ạ!`
+      }
+    ];
+
+    const PRICING_SCRIPT_TEMPLATE = `Dạ em gửi anh/chị bảng giá 3 gói bên em đang triển khai gọn nhẹ cho mảng mình ạ:
+
+1️⃣ Gói Cơ bản – 1.500.000đ (Bàn giao 48h):
+• 1 trang Landing Page đẹp chuẩn điện thoại (Giới thiệu, Bảng giá, Đánh giá, Bản đồ)
+• Tích hợp nút Gọi/Zalo & Form đặt lịch gửi thẳng về Zalo quán
+• Không tốn phí duy trì hàng tháng
+
+2️⃣ Gói Tiêu chuẩn – 2.900.000đ ⭐ (80% khách bên em chọn gói này):
+• Website đầy đủ chuyên nghiệp + Tặng tên miền riêng (.com) & Hosting năm đầu
+• Chuẩn SEO cơ bản + gắn đồng bộ lên Google Maps để khách tìm là thấy
+• Chỉnh sửa nội dung miễn phí 30 ngày, bảo hành 3 tháng
+
+3️⃣ Gói VIP + Bot/SEO – 4.900.000đ:
+• Toàn bộ Gói Tiêu chuẩn + Tối ưu Google Maps (SEO khu vực)
+• Cài kịch bản trả lời tự động (Chatbot/Auto-reply) chốt lịch 24/7
+• Tặng bộ ảnh banner + hỗ trợ kỹ thuật 6 tháng
+
+👉 Quy trình bên em rất rõ ràng: Cọc 50% triển khai -> Duyệt ưng ý mới thanh toán 50% còn lại ạ.
+Anh/chị thấy gói 1.5tr hay gói 2.9tr hợp với nhu cầu bên mình hiện tại hơn ạ?`;
+
+    const OBJECTIONS = [
+      {
+        id: "obj-1",
+        quote: "1. \"Đắt quá em ơi / Bên khác làm có 500k–1 triệu\"",
+        why: "Tâm lý: Chưa thấy sự khác biệt hoặc muốn trả giá. Cách xử lý: So sánh giá trị thực tế & quy đổi ra số đơn hoàn vốn.",
+        template: `Dạ em hiểu anh/chị rất cân nhắc chi phí ạ. Thực ra web 500k–1tr ngoài thị trường cũng có, nhưng thường là mẫu copy chung chung, load chậm trên điện thoại hoặc không gắn form đặt lịch về Zalo, làm xong lại không hỗ trợ chỉnh sửa nên dùng vài bữa là bỏ phí.
+
+Với gói 1.5tr bên em, anh/chị chỉ cần chốt thêm đúng 2–3 khách mới từ Google/Zalo là đã hoàn vốn rồi, còn web thì dùng lâu dài cả năm không mất phí thuê tháng.
+
+Nếu anh/chị muốn bắt đầu nhẹ nhàng nhất, mình làm gói Cơ bản 1.5tr trước, sau này đông khách nâng cấp thêm tên miền riêng cũng được ạ. Anh/chị thấy phương án này dễ chịu hơn không?`
+      },
+      {
+        id: "obj-2",
+        quote: "2. \"Chị bán trên Facebook / Zalo đủ rồi, cần gì web\"",
+        why: "Tâm lý: Quen dùng Fanpage/Zalo. Cách xử lý: Khẳng định Web giúp chốt đơn tốt hơn từ chính khách FB & Google Maps.",
+        template: `Dạ đúng rồi chị, Facebook với Zalo vẫn là kênh chính để tương tác rất tốt ạ. Em làm web không phải để thay thế Facebook, mà là để chốt đơn nhanh hơn từ chính khách trên Facebook & Google Maps.
+
+Vì trên Facebook bài bảng giá hay bị trôi, khách mới vào khó tìm thông tin lại dễ nhắn hỏi rồi đi luôn. Có 1 trang Web gọn gàng ghim trên đầu Fanpage + gắn lên Google Maps, khách bấm vào là xem rõ dịch vụ, bảng giá và đặt lịch ngay — vừa sang hơn hẳn đối thủ, vừa tránh rủi ro lỡ Facebook bóp tương tác.
+
+Em có dựng sẵn 1 bản Demo mang tên {{SHOP}} rồi, chị bấm xem thử 30 giây xem nhìn có chuyên nghiệp hơn hẳn không nha: {{DEMO}}`
+      },
+      {
+        id: "obj-3",
+        quote: "3. \"Để anh/chị suy nghĩ thêm / Bàn với chồng/vợ đã\"",
+        why: "Tâm lý: Ngại từ chối thẳng hoặc còn lăn tăn ẩn. Cách xử lý: Tôn trọng khách & hỏi khéo nút thắt thực sự.",
+        template: `Dạ vâng, anh/chị cứ bàn bạc kỹ cho thoải mái ạ! Em không thúc ép đâu.
+
+Để anh/chị dễ trao đổi hơn, em gửi sẵn link bản Demo mẫu {{DEMO}} và tóm tắt gói 1.5tr / 2.9tr ở trên nhé.
+
+À anh/chị cho em hỏi nhỏ chút: hiện anh/chị đang lăn tăn nhất về chi phí, giao diện mẫu, hay thời gian triển khai để em giải đáp rõ luôn cho tiện bàn bạc ạ?`
+      },
+      {
+        id: "obj-4",
+        quote: "4. \"Em làm xong ưng rồi chị mới trả tiền được không?\"",
+        why: "Tâm lý: Sợ bị lừa cọc hoặc làm không đúng ý. Cách xử lý: Lấy bản Demo miễn phí làm bảo chứng, giữ nguyên tắc cọc 50%.",
+        template: `Dạ em hiểu tâm lý mình làm việc online lần đầu nên cần sự yên tâm tuyệt đối ạ!
+
+Đó là lý do bên em làm sẵn bản Demo trực quan mang tên thương hiệu {{SHOP}} miễn phí cho chị duyệt giao diện trước. Khi chị đã ưng phong cách rồi bên em mới nhận cọc 50% để mua tên miền/cấu hình nội dung thật và làm ưu tiên bàn giao trong 48h.
+
+Xong xuôi chị kiểm tra chạy mượt trên điện thoại, bấm thử form đặt lịch về Zalo OK hết rồi chị mới chuyển nốt 50% còn lại ạ. Mình làm vậy vừa rõ ràng vừa bảo đảm trách nhiệm cho cả hai bên chị nhé!`
+      },
+      {
+        id: "obj-5",
+        quote: "5. \"Bên chị có website rồi em\"",
+        why: "Tâm lý: Đã có web cũ (thường lỗi thời, không tối ưu mobile). Cách xử lý: Khen trước, đề xuất gói nâng cấp nhẹ.",
+        template: `Dạ tuyệt quá, chứng tỏ bên chị làm thương hiệu rất bài bản ạ! Em vừa ghé qua web bên mình xem nhanh thì thấy mình có thể tối ưu thêm 2 điểm nhỏ để tăng khách đặt lịch từ điện thoại (như nút Zalo nổi & bảng giá xem nhanh trên mobile).
+
+Bên em không nhất thiết phải làm lại từ đầu tốn kém đâu ạ — em có gói nâng cấp giao diện Mobile + gắn nút đặt lịch về Zalo + tối ưu Google Maps chi phí gọn nhẹ chỉ từ 1.5tr.
+
+Chị có muốn em gửi góp ý 3 điểm tối ưu miễn phí cho web hiện tại để chị tham khảo không ạ?`
+      },
+      {
+        id: "obj-6",
+        quote: "6. \"Gửi mẫu xem trước đi em\"",
+        why: "Tâm lý: Lead đang ấm/nóng! Cách xử lý: Gửi ngay Link Demo cá nhân hóa + chốt điều kiện bắt đầu trong 48h.",
+        template: `Dạ em gửi chị xem ngay bản Demo em thiết kế riêng mang tên {{SHOP}} luôn đây ạ (chị mở bằng điện thoại xem sẽ thấy mượt nhất):
+👉 {{DEMO}}
+
+Trong bản mẫu này chị thử lướt xem phần Bảng giá dịch vụ và bấm thử nút Đặt lịch / Nhắn Zalo xem trải nghiệm nhé.
+
+Nếu chị thích phong cách này, chị chỉ cần gửi em logo + ảnh thật của quán + bảng giá là trong 48h em hoàn thiện bản chính thức y như vậy cho chị luôn ạ. Chị xem xong thấy màu sắc & bố cục này đã ưng mắt chưa chị?`
+      }
+    ];
+
+    const ROADMAP_DAYS = [
+      {
+        day: 1,
+        title: "Ngày 1: Chuẩn bị vũ khí & Quét 100 Lead nóng",
+        goal: "Có danh sách 60–100 khách nét",
+        tasks: [
+          "Mở LeadHunter VN, chọn 1 ngành dễ chốt (Spa hoặc Nha khoa) tại 2 quận trung tâm.",
+          "Bật bộ lọc 'Chỉ có SĐT' + 'Chưa có Web' và xuất Excel lưu lại 60–100 Lead nóng.",
+          "Chỉnh trang Zalo cá nhân lịch sự (ảnh rõ mặt, tiểu sử ghi rõ dịch vụ thiết kế Web/Đặt lịch)."
+        ]
+      },
+      {
+        day: 2,
+        title: "Ngày 2: Gửi 20 tin nhắn Zalo + Demo cá nhân hóa",
+        goal: "Chạm 20 chủ shop đầu tiên",
+        tasks: [
+          "Chọn 20 Lead điểm cao nhất (≥70), bấm Soạn tin kèm Link Demo mang tên riêng từng shop.",
+          "Gửi 20 tin nhắn Zalo (chia 3 đợt, mỗi đợt 6–7 tin cách nhau 15 phút cho an toàn).",
+          "Cập nhật trạng thái CRM sang 'Đã nhắn' trong LeadHunter VN cho đủ 20 khách."
+        ]
+      },
+      {
+        day: 3,
+        title: "Ngày 3: Phủ sóng Facebook Group hút khách inbox",
+        goal: "Tạo thêm luồng khách tự hỏi",
+        tasks: [
+          "Tham gia 10 Group Facebook mục tiêu (5 nhóm Chủ Spa/F&B/Nha khoa + 5 nhóm Sales/Freelancer).",
+          "Đăng Bài mẫu số 3 (làm Web Spa) vào 3 nhóm chủ shop + Bài mẫu số 1 (bán Data) vào 2 nhóm Sales.",
+          "Trả lời mọi comment/inbox trong vòng 5 phút, gửi ngay Link Demo hoặc 15 dòng Excel mẫu."
+        ]
+      },
+      {
+        day: 4,
+        title: "Ngày 4: Mở rộng phễu — Nhắn thêm 25 Lead mới",
+        goal: "Tăng tổng tiếp cận lên 45+ khách",
+        tasks: [
+          "Quét thêm 60 Lead mới ở ngành thứ 2 (VD: Quán ăn/Cafe hoặc Salon Tóc/Nha khoa).",
+          "Gửi Zalo + Link Demo cá nhân hóa cho 25 Lead mới chưa có website.",
+          "Gọi điện nhanh 30 giây cho 5 khách nóng nhất Ngày 2 chưa đọc Zalo (dùng kịch bản Gọi điện)."
+        ]
+      },
+      {
+        day: 5,
+        title: "Ngày 5: Follow-up & Xử lý từ chối (Ngày ra tiền)",
+        goal: "Đẩy khách Quan tâm sang báo giá",
+        tasks: [
+          "Nhắn hỏi thăm nhẹ các khách đã xem tin Ngày 2–3: 'Chị đã kịp xem qua bản Demo em gửi chưa ạ?'",
+          "Gửi Bảng giá 3 gói + áp dụng 6 kịch bản xử lý từ chối cho toàn bộ nhóm 'Quan tâm'.",
+          "Đăng thêm Bài mẫu số 4 hoặc 5 vào 3 nhóm Facebook mới để duy trì lượng inbox."
+        ]
+      },
+      {
+        day: 6,
+        title: "Ngày 6: Chốt cọc 50% & Triển khai tốc độ 48h",
+        goal: "Thu tiền cọc đầu tiên (1.5tr – 2.9tr)",
+        tasks: [
+          "Chốt 1–2 khách nóng nhất (ưu tiên Gói 1.5tr hoặc 2.9tr) và nhận chuyển khoản cọc 50%.",
+          "Xin khách 3 nguyên liệu: Logo (nếu có), 5–10 ảnh thực tế của shop, Bảng giá/Menu.",
+          "Hoàn thiện bản chính thức & test kỹ trên điện thoại (nút Zalo, nút Gọi, Google Maps, Form)."
+        ]
+      },
+      {
+        day: 7,
+        title: "Ngày 7: Bàn giao, Thu 50% còn lại & Xin giới thiệu",
+        goal: "Hoàn tất 3–5 triệu & tạo đòn bẩy",
+        tasks: [
+          "Gửi link chính thức cho khách duyệt, chỉnh nhanh chi tiết nhỏ & thu nốt 50% thanh toán.",
+          "Chụp lại tin nhắn feedback khen đẹp của khách để làm bằng chứng (Case Study) cho tuần sau.",
+          "Nhắn xin khách giới thiệu bạn bè cùng ngành (tặng hoa hồng 200k/khách giới thiệu thành công)."
+        ]
+      }
+    ];
+
+    const STORAGE_CFG = "lh_saleskit_cfg_v1";
+    const STORAGE_TASKS = "lh_saleskit_tasks_v1";
+
+    const $ = (id) => document.getElementById(id);
+
+    function loadCfg() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_CFG) || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveCfg() {
+      const cfg = {
+        phone: $("cfgPhone").value.trim(),
+        demo: $("cfgDemo").value.trim(),
+        shop: $("cfgShop").value.trim(),
+      };
+      try { localStorage.setItem(STORAGE_CFG, JSON.stringify(cfg)); } catch (_) {}
+      renderDynamicTexts();
+    }
+
+    function applyVars(text) {
+      const phone = $("cfgPhone").value.trim() || "[SĐT/Zalo của bạn]";
+      const demo = $("cfgDemo").value.trim() || "https://nguyenhuuquochuyit.github.io/leadhunter-vn/demo-spa.html";
+      const shop = $("cfgShop").value.trim() || "[Tên Shop]";
+      return text
+        .replace(/\{\{PHONE\}\}/g, phone)
+        .replace(/\{\{DEMO\}\}/g, demo)
+        .replace(/\{\{SHOP\}\}/g, shop);
+    }
+
+    let toastTimer = null;
+    function showToast(msg = "✅ Đã copy nội dung vào clipboard!") {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    async function copyText(text, btn) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        const orig = btn.textContent;
+        btn.textContent = "✅ Đã Copy!";
+        btn.classList.remove("btn-primary");
+        btn.classList.add("btn-success");
+        showToast();
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("btn-success");
+          btn.classList.add("btn-primary");
+        }, 1600);
+      } catch (_) {
+        showToast("⚠️ Không thể copy tự động, hãy bôi đen và bấm Ctrl+C.");
+      }
+    }
+
+    function buildPosts() {
+      const wrap = $("postsContainer");
+      wrap.innerHTML = "";
+      FB_POSTS.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "script-card";
+        card.innerHTML = `
+          <div class="script-head">
+            <div>
+              <span class="badge ${p.badgeClass}" style="margin-bottom:6px;">${p.tag}</span>
+              <h3 class="script-title">${p.title}</h3>
+              <div class="script-meta">${p.target}</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm copy-btn" data-copy-target="${p.id}">📋 Copy</button>
+          </div>
+          <div class="script-box" id="${p.id}"></div>
+          <div class="script-footer">
+            <span class="tip-note">💡 ${p.tip}</span>
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    function buildObjections() {
+      const wrap = $("objectionsContainer");
+      wrap.innerHTML = "";
+      OBJECTIONS.forEach((o) => {
+        const card = document.createElement("article");
+        card.className = "script-card";
+        card.innerHTML = `
+          <div class="obj-quote">${o.quote}</div>
+          <div class="script-meta">${o.why}</div>
+          <div class="script-box" id="${o.id}"></div>
+          <div class="script-footer">
+            <span class="tip-note">Gửi qua Zalo hoặc nói tự nhiên qua điện thoại</span>
+            <button type="button" class="btn btn-primary btn-sm copy-btn" data-copy-target="${o.id}">📋 Copy</button>
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    function renderDynamicTexts() {
+      FB_POSTS.forEach((p) => {
+        const el = $(p.id);
+        if (el) el.textContent = applyVars(p.template);
+      });
+      $("pricingScript").textContent = applyVars(PRICING_SCRIPT_TEMPLATE);
+      OBJECTIONS.forEach((o) => {
+        const el = $(o.id);
+        if (el) el.textContent = applyVars(o.template);
+      });
+    }
+
+    function loadTasksState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_TASKS) || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveTasksState(state) {
+      try { localStorage.setItem(STORAGE_TASKS, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function renderRoadmap() {
+      const state = loadTasksState();
+      const wrap = $("roadmapContainer");
+      wrap.innerHTML = "";
+      let total = 0;
+      let done = 0;
+
+      ROADMAP_DAYS.forEach((d) => {
+        let dayDone = 0;
+        const card = document.createElement("div");
+        card.className = "day-card";
+
+        const head = document.createElement("div");
+        head.className = "day-head";
+        head.innerHTML = `<h3 class="day-title">${d.title}</h3><span class="badge badge-blue">${d.goal}</span>`;
+        card.appendChild(head);
+
+        const list = document.createElement("div");
+        list.className = "task-list";
+
+        d.tasks.forEach((t, idx) => {
+          total++;
+          const key = `d${d.day}_t${idx}`;
+          const isChecked = Boolean(state[key]);
+          if (isChecked) { done++; dayDone++; }
+
+          const label = document.createElement("label");
+          label.className = "task-item" + (isChecked ? " done" : "");
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = isChecked;
+          cb.addEventListener("change", () => {
+            const st = loadTasksState();
+            st[key] = cb.checked;
+            saveTasksState(st);
+            renderRoadmap();
+          });
+
+          const span = document.createElement("span");
+          span.textContent = t;
+
+          label.appendChild(cb);
+          label.appendChild(span);
+          list.appendChild(label);
+        });
+
+        if (dayDone === d.tasks.length) card.classList.add("day-complete");
+        card.appendChild(list);
+        wrap.appendChild(card);
+      });
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      $("progressText").textContent = `${done} / ${total} việc (${pct}%)`;
+      $("progressFill").style.width = `${pct}%`;
+    }
+
+    // Bind events
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".copy-btn");
+      if (!btn) return;
+      const targetId = btn.getAttribute("data-copy-target");
+      const el = $(targetId);
+      if (el) copyText(el.textContent, btn);
+    });
+
+    ["cfgPhone", "cfgDemo", "cfgShop"].forEach((id) => {
+      $(id).addEventListener("input", saveCfg);
+    });
+
+    $("resetRoadmapBtn").addEventListener("click", () => {
+      saveTasksState({});
+      renderRoadmap();
+      showToast("↺ Đã đặt lại tiến độ 7 ngày!");
+    });
+
+    // Init
+    const savedCfg = loadCfg();
+    if (savedCfg.phone) $("cfgPhone").value = savedCfg.phone;
+    if (savedCfg.demo) $("cfgDemo").value = savedCfg.demo;
+    if (savedCfg.shop) $("cfgShop").value = savedCfg.shop;
+
+    buildPosts();
+    buildObjections();
+    renderDynamicTexts();
+    renderRoadmap();
+  </script>
+</body>
+</html>
